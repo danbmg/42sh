@@ -4,6 +4,7 @@ with_core_dump.c
 without_core_dump.c
 segfault_with_coredump
 segfault_without_coredump
+.vscode/
 bomberman
 *.out
 *.o
