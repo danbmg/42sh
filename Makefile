@@ -70,3 +70,8 @@ merge-branch:
 	git pull origin main && \
 	git merge --no-ff $(shell git branch --show-current) -m "merge $(shell git branch --show-current) into main" && \
 	git push origin main
+
+update-from-main:
+	@git checkout $(shell git branch --show-current) && \
+	git fetch origin && \
+	git merge origin/main -m "merge main into $(shell git branch --show-current)"
