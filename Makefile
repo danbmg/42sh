@@ -1,11 +1,12 @@
 ##
 ## EPITECH PROJECT, 2024
-## main makefile
+## 42sh
 ## File description:
-## unified Makefile with tests & git features
+## Makefile
 ##
 
 NAME    = mysh
+
 TESTNAME = unit_tests
 
 LIB     = -L./lib/my -lmy
