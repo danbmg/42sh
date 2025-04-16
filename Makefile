@@ -5,7 +5,7 @@
 ## Makefile
 ##
 
-NAME    = mysh
+NAME    = 42sh
 
 TESTNAME = unit_tests
 
@@ -46,12 +46,29 @@ fclean: clean
 
 re: fclean all
 
-unit_tests: libmy.a
-	@gcc -o $(TESTNAME) $(SRC_TEST) --coverage -lcriterion $(LIB)
+shell_tests_failures: all
+	@echo "Running shell tests and identifying failures..."
+	@mkdir -p /tmp/test_results
+	@cd tester && \
+	./tester.sh > /tmp/test_results/output.log
+	@echo "\n=== FAILING TESTS ==="
+	@grep ": KO" /tmp/test_results/output.log || \
+		echo "All tests passed successfully!"
+	@echo "Failed: $$(grep -c ": KO" /tmp/test_results/all_tests.log)"
+	@echo "\nDetailed failure information available in " \
+		"/tmp/test_results/output.log"
 
-tests_run: unit_tests
-	@./$(TESTNAME)
-	@gcovr -r . --branches --sort-uncovered --print-summary --exclude tests
+shell_tests_all: all
+	@echo "Running all shell tests..."
+	@mkdir -p /tmp/test_results
+	@cd tester && \
+	./tester.sh > /tmp/test_results/all_tests.log
+	@echo "\n=== ALL TEST RESULTS ==="
+	@cat /tmp/test_results/all_tests.log
+	@echo "\n=== TEST SUMMARY ==="
+	@echo "Passed: $$(grep -c ": OK" /tmp/test_results/all_tests.log)"
+	@echo "Failed: $$(grep -c ": KO" /tmp/test_results/all_tests.log)"
+	@echo "\nDetailed results saved in /tmp/test_results/all_tests.log"
 
 push_branch:
 	@sh -c 'read -p "Nom de la branche à push : " branch; \
@@ -68,10 +85,12 @@ push:
 merge-branch:
 	@git checkout main && \
 	git pull origin main && \
-	git merge --no-ff $(shell git branch --show-current) -m "merge $(shell git branch --show-current) into main" && \
+	git merge --no-ff $(shell git branch --show-current) -m \
+		"merge $(shell git branch --show-current) into main" && \
 	git push origin main
 
 update-from-main:
 	@git checkout $(shell git branch --show-current) && \
 	git fetch origin && \
-	git merge origin/main -m "merge main into $(shell git branch --show-current)"
+	git merge origin/main -m \
+		"merge main into $(shell git branch --show-current)"
