@@ -1,0 +1,542 @@
+[901]
+NAME="Nothing"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo ''
+[901-END]
+
+[902]
+NAME="Exec two command"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'ls /etc'
+  echo 'cat /etc/resolv.conf'
+[902-END]
+
+[903]
+NAME="Testing with /usr/bin PATH"
+SETUP="export TERM=xterm ; PATH='/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'pwd'
+[903-END]
+
+[904]
+NAME="Testing with /bin PATH"
+SETUP="export TERM=xterm ; PATH='/bin'"
+CLEAN=""
+TESTS=
+  echo 'pwd'
+[904-END]
+
+[905]
+NAME="run commands"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'cat /etc/resolv.conf'
+  sleep 0.5
+  echo 'ls -l /etc'
+  sleep 0.5
+  echo 'pwd'
+[905-END]
+
+[906]
+NAME="setenv and unsetenv"
+SETUP="/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"
+CLEAN="while read varenv ; do export "$varenv" 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"
+TESTS=
+  echo 'unsetenv HOSTTYPE'
+  echo 'unsetenv VENDOR'
+  echo 'unsetenv OSTYPE'
+  echo 'unsetenv MACHTYPE'
+  echo 'unsetenv SHLVL'
+  echo 'unsetenv PWD'
+  echo 'unsetenv LOGNAME'
+  echo 'unsetenv USER'
+  echo 'unsetenv GROUP'
+  echo 'unsetenv HOST'
+  echo 'unsetenv REMOTEHOST'
+  echo 'unsetenv _'
+  echo 'unsetenv LS_COLORS'
+  echo 'unsetenv NOTE'
+  echo 'setenv titi'
+  echo 'setenv tata coucou'
+  echo 'env'
+  echo '/usr/bin/env'
+  echo 'setenv var1 val1'
+  echo 'setenv var2 val2'
+[906-END]
+
+[907]
+NAME="builtin cd"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'cd ..'
+  echo 'ls -l'
+  echo 'cd /usr'
+  echo 'ls -l'
+[907-END]
+
+[908]
+NAME="many tab and space"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo -e "\t\t    ls\t     \t-l    \t\t  \t -a /usr   \t\t"
+[908-END]
+
+[909]
+NAME="Launch DivZero program with core dump"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo "./my_divzero"
+[909-END]
+
+[910]
+NAME="Nothing"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo ''
+[911-END]
+
+[912]
+NAME="Exec two command"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'ls /etc'
+  echo 'cat /etc/resolv.conf'
+[912-END]
+
+[913]
+NAME="Testing with /usr/bin PATH"
+SETUP="export TERM=xterm ; PATH='/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'pwd'
+[913-END]
+
+[914]
+NAME="Testing with /bin PATH"
+SETUP="export TERM=xterm ; PATH='/bin'"
+CLEAN=""
+TESTS=
+  echo 'pwd'
+[914-END]
+
+[915]
+NAME="run commands"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'cat /etc/resolv.conf'
+  sleep 0.5
+  echo 'ls -l /etc'
+  sleep 0.5
+  echo 'pwd'
+[915-END]
+
+[916]
+NAME="setenv and unsetenv"
+SETUP="/usr/bin/env > .lstenv ; while read varenv ; do unset $varenv ; done < <(/bin/cat .lstenv | /usr/bin/cut -f1 -d=) ; export PATH=/bin:/usr/bin ; export _=ls ; export LS_COLORS=RID ; export MYBG=4 ; export LVL=4 ; export NOTE=2"
+CLEAN="while read varenv ; do export "$varenv" 2>/dev/null ; done  < <(/bin/cat .lstenv) ; /bin/rm -f .lstenv"
+TESTS=
+  echo 'unsetenv HOSTTYPE'
+  echo 'unsetenv VENDOR'
+  echo 'unsetenv OSTYPE'
+  echo 'unsetenv MACHTYPE'
+  echo 'unsetenv SHLVL'
+  echo 'unsetenv PWD'
+  echo 'unsetenv LOGNAME'
+  echo 'unsetenv USER'
+  echo 'unsetenv GROUP'
+  echo 'unsetenv HOST'
+  echo 'unsetenv REMOTEHOST'
+  echo 'unsetenv _'
+  echo 'unsetenv LS_COLORS'
+  echo 'unsetenv NOTE'
+  echo 'setenv titi'
+  echo 'setenv tata coucou'
+  echo 'env'
+  echo '/usr/bin/env'
+  echo 'setenv var1 val1'
+  echo 'setenv var2 val2'
+[916-END]
+
+[917]
+NAME="builtin cd"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'cd ..'
+  echo 'ls -l'
+  echo 'cd /usr'
+  echo 'ls -l'
+[917-END]
+
+[918]
+NAME="many tab and space"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo -e "\t\t    ls\t     \t-l    \t\t  \t -a /usr   \t\t"
+[918-END]
+
+[919]
+NAME="Launch DivZero program with core dump"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo "./my_divzero"
+[919-END]
+
+[920]
+NAME="Launch SegFault program without core dump"
+SETUP="ulimit -c 0 ; export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo "./my_segfault"
+[920-END]
+
+[921]
+NAME="Testing simple pipe"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo "ls -l /etc | grep sh"
+[921-END]
+
+[922]
+NAME="A pipe with a builtin ?"
+SETUP="export VAR1=VALEUR1 ; OLDPATH=$PATH ; PATH='/random'"
+CLEAN="PATH=$OLDPATH"
+TESTS=
+  echo 'setenv | /bin/grep VAR1'
+  echo '/bin/ls | cd /usr'
+  echo 'ls -l'
+  echo 'exit 45|cat /etc/resolv.conf'
+[922-END]
+
+[923]
+NAME="Multiple redirections"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin' ; mkdir -p /tmp/mysh_test"
+CLEAN="rm -rf /tmp/mysh_test"
+TESTS=
+  echo 'ls -l /etc > /tmp/mysh_test/ls_output.txt'
+  echo 'cat /tmp/mysh_test/ls_output.txt'
+  echo 'echo "append this" >> /tmp/mysh_test/ls_output.txt'
+  echo 'cat /tmp/mysh_test/ls_output.txt | grep append'
+[923-END]
+
+[924]
+NAME="Input redirection"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin' ; echo 'hello\nworld' > /tmp/input_file.txt"
+CLEAN="rm -f /tmp/input_file.txt"
+TESTS=
+  echo 'cat < /tmp/input_file.txt'
+  echo 'grep world < /tmp/input_file.txt'
+[924-END]
+
+[925]
+NAME="Complex pipe chains"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'ls -l /etc | grep sh | sort | head -n 2'
+  echo 'cat /etc/passwd | grep root | cut -d: -f1,7 | tr ":" " "'
+[925-END]
+
+[926]
+NAME="Error handling - non-existent commands"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'nonexistentcommand'
+  echo 'echo "Command after error"'
+[926-END]
+
+[927]
+NAME="Error handling - permission denied"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin' ; touch /tmp/noperm.sh ; chmod -x /tmp/noperm.sh"
+CLEAN="rm -f /tmp/noperm.sh"
+TESTS=
+  echo '/tmp/noperm.sh'
+  echo 'echo "Command after permission error"'
+[927-END]
+
+[928]
+NAME="Complex unsetenv behaviors"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin' ; export TESTVAR1=value1 ; export TESTVAR2=value2"
+CLEAN=""
+TESTS=
+  echo 'setenv TESTVAR1 newvalue'
+  echo 'env | grep TESTVAR1'
+  echo 'unsetenv NONEXISTENT'
+  echo 'unsetenv'
+  echo 'unsetenv TESTVAR1 TESTVAR2'
+  echo 'env | grep TESTVAR'
+[928-END]
+
+[929]
+NAME="Complex cd behaviors"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin' ; mkdir -p /tmp/mysh_testdir/subdir"
+CLEAN="rm -rf /tmp/mysh_testdir"
+TESTS=
+  echo 'cd /tmp/mysh_testdir'
+  echo 'pwd'
+  echo 'cd subdir'
+  echo 'pwd'
+  echo 'cd -'
+  echo 'pwd'
+  echo 'cd /nonexistent/directory'
+  echo 'pwd'
+[929-END]
+
+[930]
+NAME="Multiple semicolon separated commands"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'ls -l /etc ; echo "Done with ls" ; pwd'
+  echo 'cd /usr ; pwd ; ls -la | grep bin ; cd /tmp ; pwd'
+[930-END]
+
+[931]
+NAME="Nested pipes and redirections"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN="rm -f /tmp/pipe_output.txt"
+TESTS=
+  echo 'ls -l | grep "^d" | sort -r > /tmp/pipe_output.txt'
+  echo 'cat /tmp/pipe_output.txt | head -n 3'
+  echo 'cat < /etc/passwd | grep root > /tmp/root_info.txt ; cat /tmp/root_info.txt'
+[931-END]
+
+[932]
+NAME="Whitespace handling in commands"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo '     ls      -l      /etc     '
+  echo 'echo    "  spaced   content  "    '
+  echo '   cd    /usr  ;   pwd   '
+[932-END]
+
+[933]
+NAME="Exit status in pipes"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'ls -l /nonexistent | grep test'
+  echo 'echo $?'
+  echo 'grep nonexistent /etc/passwd | wc -l'
+  echo 'echo $?'
+[933-END]
+
+[934]
+NAME="Empty commands and edge cases"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo ''
+  echo ';'
+  echo '|'
+  echo '| ls'
+  echo 'ls |'
+  echo '; ls'
+  echo 'ls ;'
+  echo '; ; ;'
+  echo '| | |'
+[934-END]
+
+[935]
+NAME="Special characters escaping"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'echo "Quote\" inside"'
+  echo 'echo "Semicolon ; inside"'
+  echo 'echo "Pipe | inside"'
+  echo 'echo "Redirect > inside"'
+[935-END]
+
+# =============================================================================
+# The following tests are specific to 42sh advanced functionality
+# =============================================================================
+
+[936]
+NAME="Command history functionality"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'ls /etc'
+  echo 'echo history test'
+  echo 'pwd'
+  echo 'history'
+  echo '!1'
+  echo '!-2'
+[936-END]
+
+[937]
+NAME="Command line editing with arrow keys"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo -e "echo incomplete\033[1D\033[1D\033[1D\033[1D\033[1D\033[1D\033[1D\033[1D\033[1D\033[1D line\033[1C\033[1C\033[1C\033[1C\033[1C command"
+[937-END]
+
+[938]
+NAME="Shell variables and expansion"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'set myvar=testvalue'
+  echo 'echo $myvar'
+  echo 'echo ${myvar}'
+  echo 'set path=/tmp'
+  echo 'echo $path'
+  echo 'set empty='
+  echo 'echo "Value: [$empty]"'
+[938-END]
+
+[939]
+NAME="Alias commands"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'alias ll="ls -l"'
+  echo 'alias'
+  echo 'll /etc'
+  echo 'alias ec="echo"'
+  echo 'ec "This is an alias test"'
+  echo 'unalias ll'
+  echo 'll /etc'
+[939-END]
+
+[940]
+NAME="Command substitution"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'echo Current directory is: `pwd`'
+  echo 'echo Files: `ls | wc -l`'
+  echo 'echo Today is: `date +%Y-%m-%d`'
+[940-END]
+
+[941]
+NAME="Job control - background processes"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN="kill -9 %1 2>/dev/null || true"
+TESTS=
+  echo 'sleep 100 &'
+  echo 'jobs'
+  echo 'sleep 200 &'
+  echo 'jobs'
+  echo 'kill %1'
+  echo 'jobs'
+[941-END]
+
+[942]
+NAME="Job control - fg and bg commands"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN="kill -9 %1 2>/dev/null || true"
+TESTS=
+  echo 'sleep 100 &'
+  echo 'jobs'
+  echo 'fg %1'
+  echo '\x03'
+  echo 'sleep 50 &'
+  echo 'kill -STOP %1'
+  echo 'jobs'
+  echo 'bg %1'
+  echo 'jobs'
+[942-END]
+
+[943]
+NAME="Globbing patterns"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin' ; touch /tmp/test1.txt /tmp/test2.txt /tmp/test3.log"
+CLEAN="rm -f /tmp/test1.txt /tmp/test2.txt /tmp/test3.log"
+TESTS=
+  echo 'ls -l /tmp/test*'
+  echo 'ls -l /tmp/test?.txt'
+  echo 'ls -l /tmp/test[1-2].txt'
+  echo 'ls -l /tmp/test*.{txt,log}'
+[943-END]
+
+[944]
+NAME="If-else conditionals"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'if test -d /etc; then echo "Directory exists"; else echo "No directory"; fi'
+  echo 'if test -f /nonexistent; then echo "File exists"; else echo "No file"; fi'
+  echo 'if ls /etc | grep hosts > /dev/null; then echo "Found hosts"; fi'
+[944-END]
+
+[945]
+NAME="For loops"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'for i in 1 2 3; do echo "Number: $i"; done'
+  echo 'for file in /etc/h*; do echo "Found: $file"; done | head -n 3'
+  echo 'for ((i=1; i<=3; i++)); do echo "Count: $i"; done'
+[945-END]
+
+[946]
+NAME="While loops"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN="rm -f /tmp/counter.txt"
+TESTS=
+  echo 'echo 1 > /tmp/counter.txt'
+  echo 'while [ `cat /tmp/counter.txt` -lt 4 ]; do echo "Count: `cat /tmp/counter.txt`"; echo $(($(cat /tmp/counter.txt)+1)) > /tmp/counter.txt; done'
+[946-END]
+
+[947]
+NAME="Command grouping and subshells"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo '(cd /etc && ls -l | grep host)'
+  echo 'cd /tmp && (cd /etc && pwd) && pwd'
+  echo '{ echo "First command"; echo "Second command"; }'
+[947-END]
+
+[948]
+NAME="Process substitution"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'diff <(ls /bin) <(ls /usr/bin) | head -n 5'
+  echo 'cat <(echo "hello") <(echo "world")'
+  echo 'wc -l <(cat /etc/passwd)'
+[948-END]
+
+[949]
+NAME="Input/output redirection with file descriptors"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN="rm -f /tmp/stdout.txt /tmp/stderr.txt /tmp/both.txt"
+TESTS=
+  echo 'ls -l /etc > /tmp/stdout.txt 2> /tmp/stderr.txt'
+  echo 'cat /tmp/stdout.txt | head -n 2'
+  echo 'ls -l /nonexistent > /tmp/stdout.txt 2> /tmp/stderr.txt'
+  echo 'cat /tmp/stderr.txt'
+  echo 'ls -l /etc > /tmp/both.txt 2>&1'
+  echo 'cat /tmp/both.txt | head -n 2'
+[949-END]
+
+[950]
+NAME="Signal handling and trap"
+SETUP="export TERM=xterm ; PATH='/bin:/usr/bin'"
+CLEAN=""
+TESTS=
+  echo 'trap "echo Signal caught!" SIGINT'
+  echo 'kill -SIGINT $$'
+  echo 'trap - SIGINT'
+  echo 'echo "Trap removed"'
+[950-END]
