@@ -13,7 +13,7 @@ bomberman
 *~
 *lo
 *slo
-.vscode/
+.vscode
 coding-style.sh
 coding-style-reports.log
 tester
