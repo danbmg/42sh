@@ -53,7 +53,7 @@ shell_tests_failures: all
 	@grep ": KO" /tmp/test_results/output.log || \
 		echo "All tests passed successfully!"
 	@echo "Failed: $$(grep -c ": KO" /tmp/test_results/output.log)"
-	@echo "\nDetailed failure information available in /tmp/test_results/output.log"
+	@echo "\nDetailed failure information in /tmp/test_results/output.log"
 
 shell_tests_all: all
 	@echo "Running all shell tests..."
