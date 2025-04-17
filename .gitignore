@@ -16,14 +16,10 @@ bomberman
 .vscode
 coding-style.sh
 coding-style-reports.log
-tester
 point_zip
 github_project.txt
 *.txt
 epitech_amazed
 laby_gen.pl
 input
-tester.sh
-tests
-42sh
 'inside"'
