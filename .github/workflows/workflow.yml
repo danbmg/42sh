@@ -13,6 +13,7 @@ env:
 
 jobs:
   check_coding_style:
+    name: Check Coding Style
     runs-on: ubuntu-latest
     container: ghcr.io/epitech/coding-style-checker:latest
     steps:
@@ -32,6 +33,7 @@ jobs:
           fi
 
   check_program_compilation:
+    name: Compile & Verify
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
@@ -48,12 +50,13 @@ jobs:
         run: |
           for exe in $(echo "$EXECUTABLES" | tr ',' ' '); do
             if [ ! -x "$exe" ]; then
-              echo "::error file=$exe::Missing or non-executable: $exe"
+              echo "::error file=$exe::Missing or non‑executable: $exe"
               exit 1
             fi
           done
 
   run_tests:
+    name: Run Tests
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
