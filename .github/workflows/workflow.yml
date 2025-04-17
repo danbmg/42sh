@@ -13,14 +13,11 @@ env:
 
 jobs:
   check_coding_style:
-    name: Check Coding Style
     runs-on: ubuntu-latest
     container: ghcr.io/epitech/coding-style-checker:latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Run coding style checker
         run: check.sh "$(pwd)" "$(pwd)"
@@ -28,7 +25,6 @@ jobs:
       - name: Display coding style errors
         run: |
           if grep -q ":" coding-style-reports.log; then
-            echo "Coding style errors found:"
             cat coding-style-reports.log
             exit 1
           else
@@ -36,16 +32,13 @@ jobs:
           fi
 
   check_program_compilation:
-    name: Compile & Verify
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Compile program (2m timeout)
+      - name: Compile program
         run: timeout 30 make
 
       - name: Clean build files
@@ -61,27 +54,11 @@ jobs:
           done
 
   run_tests:
-    name: Run Tests
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - name: Install git (for submodule support)
-        run: apt-get update && apt-get install -y git
-
-      - name: Checkout repository (with submodules)
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          submodules: recursive
 
-      - name: Debug directory tree
-        run: |
-          echo "PWD: $(pwd)"
-          ls -al
-          echo
-          echo "Full tree:"
-          ls -R .
-
-      - name: Run shell tests (2m timeout)
+      - name: Run shell tests
         run: timeout 120 make shell_tests_all
-
