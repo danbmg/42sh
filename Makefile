@@ -95,3 +95,10 @@ update-from-main:
 	git fetch origin && \
 	git merge origin/main -m \
 		"merge main into $(shell git branch --show-current)"
+
+tests_run:
+	$(MAKE) -C lib/my coverage
+	cp lib/my/libmy.a .
+	gcc -o $(TESTNAME) $(SRC_TEST) --coverage -lcriterion $(LIB)
+	./$(TESTNAME)
+	gcovr -r . --branches --sort-uncovered --print-summary --exclude tests

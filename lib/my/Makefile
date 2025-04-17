@@ -75,3 +75,8 @@ fclean: clean
 	rm -rf $(NAME) a.out
 
 re: fclean all
+
+coverage: CFLAGS += --coverage
+coverage: clean $(OBJS)
+	ar rc $(NAME) $(OBJS)
+	ranlib $(NAME)

@@ -80,5 +80,7 @@ char *my_strdup(const char *);
 void my_putchar_error(char c);
 void my_perror(const char *str);
 char **my_str_to_word_array(char const *str);
+int my_isdigit(char c);
+int my_isspace(char c);
 
 #endif
