@@ -6,9 +6,7 @@
 ##
 
 NAME    = 42sh
-
 TESTNAME = unit_tests
-
 LIB     = -L./lib/my -lmy
 
 SRC     =   src/main.c \
@@ -50,23 +48,22 @@ shell_tests_failures: all
 	@echo "Running shell tests and identifying failures..."
 	@mkdir -p /tmp/test_results
 	@cd tests && \
-	./tester.sh > /tmp/test_results/output.log
+		./tester.sh > /tmp/test_results/output.log
 	@echo "\n=== FAILING TESTS ==="
 	@grep ": KO" /tmp/test_results/output.log || \
 		echo "All tests passed successfully!"
-	@echo "Failed: $$(grep -c ": KO" /tmp/test_results/all_tests.log)"
-	@echo "\nDetailed failure information available in " \
-		"/tmp/test_results/output.log"
+	@echo "Failed: $$(grep -c ": KO" /tmp/test_results/output.log)"
+	@echo "\nDetailed failure information available in /tmp/test_results/output.log"
 
 shell_tests_all: all
 	@echo "Running all shell tests..."
 	@mkdir -p /tmp/test_results
-	@cd tests ; ./tester.sh > /tmp/test_results/all_tests.log
+	@cd tests && \
+		./tester.sh > /tmp/test_results/all_tests.log
 	@echo "\n=== ALL TEST RESULTS ==="
 	@cat /tmp/test_results/all_tests.log
-	@echo "\n=== TEST SUMMARY ==="
-	@echo "Passed: $$(grep -c ": OK" /tmp/test_results/all_tests.log)"
-	@echo "Failed: $$(grep -c ": KO" /tmp/test_results/all_tests.log)"
+	@echo "\n=== FAILING TESTS DETAIL ==="
+	@grep ": KO" -n /tmp/test_results/all_tests.log || echo "→ No failures!"
 	@echo "\nDetailed results saved in /tmp/test_results/all_tests.log"
 	@failed=$$(grep -c ": KO" /tmp/test_results/all_tests.log); \
 	if [ "$$failed" -gt 0 ]; then \
