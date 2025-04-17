@@ -6,7 +6,9 @@
 ##
 
 NAME    = 42sh
+
 TESTNAME = unit_tests
+
 LIB     = -L./lib/my -lmy
 
 SRC     =   src/main.c \
@@ -59,8 +61,7 @@ shell_tests_failures: all
 shell_tests_all: all
 	@echo "Running all shell tests..."
 	@mkdir -p /tmp/test_results
-	@cd tests && \
-	./tester.sh > /tmp/test_results/all_tests.log
+	@cd tests ; ./tester.sh > /tmp/test_results/all_tests.log
 	@echo "\n=== ALL TEST RESULTS ==="
 	@cat /tmp/test_results/all_tests.log
 	@echo "\n=== TEST SUMMARY ==="
