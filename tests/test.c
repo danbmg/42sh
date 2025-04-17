@@ -485,7 +485,7 @@ Test(my_change_nbr_base, positive_numbers)
     char buffer[33];
     
     my_change_nbr_base(0, 2, 0, buffer);
-    cr_assert_str_eq(buffer, "");  // Function returns empty string for 0
+    cr_assert_str_eq(buffer, "");
     
     my_change_nbr_base(1, 2, 0, buffer);
     cr_assert_str_eq(buffer, "1");
@@ -505,16 +505,16 @@ Test(my_change_nbr_base, negative_numbers)
     char buffer[33];
     
     my_change_nbr_base(-1, 2, 0, buffer);
-    cr_assert_str_eq(buffer, "1");  // Changed from "-1" to "1"
+    cr_assert_str_eq(buffer, "1");
     
     my_change_nbr_base(-5, 2, 0, buffer);
-    cr_assert_str_eq(buffer, "101");  // Changed from "-101" to "101"
+    cr_assert_str_eq(buffer, "101");
     
     my_change_nbr_base(-10, 16, 0, buffer);
-    cr_assert_str_eq(buffer, "a");  // Changed from "-a" to "a"
+    cr_assert_str_eq(buffer, "a");
     
     my_change_nbr_base(-10, 16, 1, buffer);
-    cr_assert_str_eq(buffer, "A");  // Changed from "-A" to "A"
+    cr_assert_str_eq(buffer, "A");
 }
 
 Test(my_str_to_word_array, basic_cases)
