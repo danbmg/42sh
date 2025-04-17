@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     container: ghcr.io/epitech/coding-style-checker:latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run style checker
+      - name: Run coding style checker
         run: check.sh "$(pwd)" "$(pwd)"
 
       - name: Display coding style errors
@@ -33,20 +33,20 @@ jobs:
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Compile program (2m timeout)
         run: timeout 120 make
 
-      - name: Clean build
+      - name: Clean build files
         run: make clean
 
       - name: Verify executables
         run: |
-          IFS=',' read -ra bins <<< "$EXECUTABLES"
-          for exe in "${bins[@]}"; do
-            if [[ ! -x "$exe" ]]; then
-              echo "::error file=$exe::Missing or non‑executable: $exe"
+          for exe in $(echo "$EXECUTABLES" | tr ',' ' '); do
+            if [ ! -x "$exe" ]; then
+              echo "::error file=$exe::Missing or non-executable: $exe"
               exit 1
             fi
           done
@@ -57,7 +57,8 @@ jobs:
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Run tests (2m timeout)
         run: timeout 120 make tests_run
