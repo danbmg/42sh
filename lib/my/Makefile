@@ -75,5 +75,8 @@ clean	:
 fclean	:	clean
 		rm -rf $(NAME)
 		rm -rf a.out
+		rm -rf *.gcda *.gcno
+		rm -rf *.gcov
+		rm -rf unit_tests*
 
 re	:	fclean all
