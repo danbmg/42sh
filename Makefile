@@ -6,9 +6,7 @@
 ##
 
 NAME    = 42sh
-
 TESTNAME = unit_tests
-
 LIB     = -L./lib/my -lmy
 
 SRC     =   src/main.c \
@@ -69,6 +67,11 @@ shell_tests_all: all
 	@echo "Passed: $$(grep -c ": OK" /tmp/test_results/all_tests.log)"
 	@echo "Failed: $$(grep -c ": KO" /tmp/test_results/all_tests.log)"
 	@echo "\nDetailed results saved in /tmp/test_results/all_tests.log"
+	@failed=$$(grep -c ": KO" /tmp/test_results/all_tests.log); \
+	if [ "$$failed" -gt 0 ]; then \
+		echo "$$failed test(s) failed."; \
+		exit 1; \
+	fi
 
 push_branch:
 	@sh -c 'read -p "Nom de la branche à push : " branch; \

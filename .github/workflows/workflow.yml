@@ -60,5 +60,5 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run tests (2m timeout)
-        run: timeout 120 make tests_run
+      - name: Run shell tests (2m timeout)
+        run: timeout 120 make shell_tests_all
