@@ -65,12 +65,14 @@ jobs:
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - name: Install git
+      - name: Install git (for submodule support)
         run: apt-get update && apt-get install -y git
+
       - name: Checkout repository (with submodules)
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           submodules: recursive
+
       - name: Run shell tests (2m timeout)
         run: timeout 120 make shell_tests_all
