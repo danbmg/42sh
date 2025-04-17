@@ -74,5 +74,14 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
+      - name: Debug directory tree
+        run: |
+          echo "PWD: $(pwd)"
+          ls -al
+          echo
+          echo "Full tree:"
+          ls -R .
+
       - name: Run shell tests (2m timeout)
         run: timeout 120 make shell_tests_all
+
