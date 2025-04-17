@@ -31,6 +31,26 @@ jobs:
             echo "No coding style errors found."
           fi
 
+  run_tests:
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run shell tests
+        run: timeout 120 make shell_tests_all
+
+  run_coverage:
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run unit tests with coverage
+        run: make tests_run
+
   check_program_compilation:
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
@@ -52,13 +72,3 @@ jobs:
               exit 1
             fi
           done
-
-  run_tests:
-    runs-on: ubuntu-latest
-    container: epitechcontent/epitest-docker:latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Run shell tests
-        run: timeout 120 make shell_tests_all
