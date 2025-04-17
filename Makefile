@@ -51,7 +51,7 @@ shell_tests_failures: all
 	@cd tests && bash ./tester.sh > /tmp/test_results/output.log
 	@echo "\n=== FAILING TESTS ==="
 	@grep ": KO" /tmp/test_results/output.log || \
-		echo "All tests passed successfully!"
+		echo "All tests pasSsed successfully!"
 	@echo "Failed: $$(grep -c ": KO" /tmp/test_results/output.log)"
 	@echo "\nDetailed failure information in /tmp/test_results/output.log"
 
