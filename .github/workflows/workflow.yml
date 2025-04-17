@@ -27,6 +27,7 @@ jobs:
           if [ grep -q ":" coding-style-reports.log ]; then
             echo "Coding style errors found:"
             cat coding-style-reports.log
+            exit 1
           else
             echo "No coding style errors found."
           fi
