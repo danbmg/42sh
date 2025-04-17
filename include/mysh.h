@@ -45,6 +45,9 @@ int execute_command(char **args, char ***env, data_t *data);
 int is_builtin(char **args, data_t *data);
 int get_env_size(char **env);
 void free_env(char **env);
+
+// Builtin functions
+
 char **alloc_str_array_plus_n(char **env, int n);
 int builtin_unsetenv(char *cmd_line, char ***env);
 char *find_redirection(char **args, const char *symbol);
