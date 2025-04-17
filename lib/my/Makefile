@@ -62,19 +62,16 @@ SRC	=	main.c \
 
 OBJS	=	$(SRC:.c=.o)
 
-all	:	$(NAME)
+all: $(NAME)
 
-$(NAME)	:	$(OBJS)
-		ar rc $(NAME) $(OBJS)
-		cp libmy.a ./../../
-		rm -rf libmy.a
+$(NAME): $(OBJS)
+	ar rc $(NAME) $(OBJS)
+	# (no cp, no rm here)
 
-clean	:
-		rm -rf $(OBJS)
+clean:
+	rm -rf $(OBJS)
 
-fclean	:	clean
-		rm -rf $(NAME)
-		rm -rf a.out
-		rm -rf libmy.a
+fclean: clean
+	rm -rf $(NAME) a.out
 
-re	:	fclean all
+re: fclean all

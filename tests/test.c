@@ -8,7 +8,15 @@
 #include <ncurses.h>
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
+#include <string.h>
+#include <stdlib.h>
 #include "../include/my.h"
+
+void redirect_all_std(void)
+{
+    cr_redirect_stdout();
+    cr_redirect_stderr();
+}
 
 Test(my_printf, simple_stri, .init = redirect_all_std)
 {
@@ -24,9 +32,7 @@ Test(my_printf, specifier_p, .init = redirect_all_std)
     int value = 42;
     int *ptr = &value;
     
-    // The exact output will depend on the pointer value, so we just check format
     my_printf("Pointer: %p", ptr);
-    // Use a regex match instead of exact equality
     cr_assert_stdout_matches("Pointer: 0x[0-9a-f]+");
 }
 
@@ -89,7 +95,6 @@ Test(my_strdup, large_string, .init = redirect_all_std)
 Test(my_perror, basic_output, .init = redirect_all_std)
 {
     my_perror("Test error message");
-    // The output goes to stderr, which is redirected by redirect_all_std
     cr_assert_stderr_eq_str("Test error message");
 }
 
@@ -175,7 +180,6 @@ Test(my_put_float, positive_numbers, .init = redirect_all_std)
     my_put_float(3.14159);
     cr_assert_stdout_eq_str("3.141590");
     
-    // Reset stdout for next test
     cr_redirect_stdout();
     
     my_put_float(0.0);
