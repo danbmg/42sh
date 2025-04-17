@@ -73,6 +73,9 @@ clean:
 
 fclean: clean
 	rm -rf $(NAME) a.out
+	rm -rf coding-style-reports.log
+	rm -rf *.gcda *.gcno
+	rm -rf *.gcov
 
 re: fclean all
 
