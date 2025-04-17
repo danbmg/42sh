@@ -33,7 +33,20 @@ Test(my_printf, specifier_p, .init = redirect_all_std)
     int *ptr = &value;
     
     my_printf("Pointer: %p", ptr);
-    cr_assert_stdout_matches("Pointer: 0x[0-9a-f]+");
+    
+    cr_assert_stdout_neq_str("", "Output should not be empty");
+    
+    char output_path[] = "/tmp/output.txt";
+    FILE *f = fopen(output_path, "w");
+    if (f) {
+        fclose(f);
+        char command[256];
+        snprintf(command, sizeof(command), 
+            "cat /proc/self/fd/1 > %s && grep -E 'Pointer: 0x[0-9a-f]+' %s > /dev/null",
+            output_path, output_path);
+        int status = system(command);
+        cr_assert_eq(status, 0, "Output doesn't match expected pattern for pointer");
+    }
 }
 
 Test(my_printf, specifier_n, .init = redirect_all_std)
@@ -101,7 +114,7 @@ Test(my_perror, basic_output, .init = redirect_all_std)
 Test(my_isdigit, digit_characters)
 {
     for (char c = '0'; c <= '9'; c++) {
-        cr_assert_eq(my_isdigit(c), 1, "Expected my_isdigit to return 1 for digit '%c'", c);
+        cr_assert_eq(my_isdigit(c), 1);
     }
 }
 
