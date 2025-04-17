@@ -1,0 +1,63 @@
+name: Workflow actions
+
+on:
+  push:
+    branches-ignore:
+      - ga-ignore-*
+  pull_request:
+    branches-ignore:
+      - ga-ignore-*
+
+env:
+  EXECUTABLES: "42sh"
+
+jobs:
+  check_coding_style:
+    name: Check Coding Style
+    runs-on: ubuntu-latest
+    container: ghcr.io/epitech/coding-style-checker:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run style checker
+        run: check.sh "$(pwd)" "$(pwd)"
+
+      - name: Display coding style errors
+        if: failure()
+        run: cat coding-style-reports.log
+
+  check_program_compilation:
+    name: Compile & Verify
+    needs: check_coding_style
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile program (2m timeout)
+        run: timeout 120 make
+
+      - name: Clean build
+        run: make clean
+
+      - name: Verify executables
+        run: |
+          IFS=',' read -ra bins <<< "$EXECUTABLES"
+          for exe in "${bins[@]}"; do
+            if [[ ! -x "$exe" ]]; then
+              echo "::error file=$exe::Missing or non‑executable: $exe"
+              exit 1
+            fi
+          done
+
+  run_tests:
+    name: Run Tests
+    needs: check_program_compilation
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run tests (2m timeout)
+        run: timeout 120 make tests_run
