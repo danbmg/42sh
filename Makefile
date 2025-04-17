@@ -47,7 +47,7 @@ re: fclean all
 shell_tests_failures: all
 	@echo "Running shell tests and identifying failures..."
 	@mkdir -p /tmp/test_results
-	@cd tester && \
+	@cd tests && \
 	./tester.sh > /tmp/test_results/output.log
 	@echo "\n=== FAILING TESTS ==="
 	@grep ": KO" /tmp/test_results/output.log || \
@@ -59,7 +59,7 @@ shell_tests_failures: all
 shell_tests_all: all
 	@echo "Running all shell tests..."
 	@mkdir -p /tmp/test_results
-	@cd tester && \
+	@cd tests && \
 	./tester.sh > /tmp/test_results/all_tests.log
 	@echo "\n=== ALL TEST RESULTS ==="
 	@cat /tmp/test_results/all_tests.log
