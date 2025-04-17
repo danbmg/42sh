@@ -32,6 +32,8 @@ char *my_strupcase(char *);
 char *my_strlowcase(char *);
 char *my_strcapitalize(char *);
 int my_str_isalpha(char const *);
+int my_isdigit(char c);
+int my_isspace(char c);
 int my_str_isnum(char const *);
 int my_str_islower(char const *);
 int my_str_isupper(char const *);

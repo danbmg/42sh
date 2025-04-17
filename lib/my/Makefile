@@ -16,6 +16,7 @@ SRC	=	main.c \
 		my_find_prime_sup.c \
 		my_strlen.c \
 		my_getnbr.c \
+		my_strchr.c	\
 		my_strlowcase.c \
 		my_isneg.c \
 		my_strncat.c \
@@ -55,19 +56,18 @@ SRC	=	main.c \
 		my_strskip.c \
 		my_is_in.c	\
 		my_strdup.c	\
+		my_isdigit_isspace.c	\
 		my_perror.c \
 		my_str_to_word_array.c
 
 OBJS	=	$(SRC:.c=.o)
 
-all	:	$(NAME) CPY
+all	:	$(NAME)
 
 $(NAME)	:	$(OBJS)
 		ar rc $(NAME) $(OBJS)
-
-CPY	:
-		cp $(NAME) ../../
-		cp my.h ../../include/
+		cp libmy.a ./../../
+		rm -rf libmy.a
 
 clean	:
 		rm -rf $(OBJS)
@@ -75,8 +75,6 @@ clean	:
 fclean	:	clean
 		rm -rf $(NAME)
 		rm -rf a.out
-		rm -rf *.gcda *.gcno
-		rm -rf *.gcov
-		rm -rf unit_tests*
+		rm -rf libmy.a
 
 re	:	fclean all
