@@ -31,6 +31,7 @@ $(NAME):
 
 libmy.a:
 	@make -C lib/my/
+	@cp lib/my/libmy.a .
 
 clean:
 	@make clean -C lib/my/
