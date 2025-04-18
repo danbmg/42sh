@@ -23,6 +23,22 @@ typedef struct node_a {
     struct node_a *next;
 } node_t;
 
+typedef struct history_s {
+    char *command;
+    struct history_s *next;
+} history_t;
+
+typedef enum {
+    OP_NONE,
+    OP_AND,
+    OP_OR
+} logic_op_t;
+
+typedef struct {
+    char *command;
+    logic_op_t op;
+} logic_cmd_t;
+
 typedef struct data_a {
     char **my_env;
     char *line;
@@ -31,6 +47,7 @@ typedef struct data_a {
     int status;
     int status_pipe1;
     int status_pipe2;
+    history_t *history;
 } data_t;
 
 int shell_loop(data_t *data);
@@ -52,5 +69,12 @@ char **remove_redirection(char **args);
 int handle_input_redirection(char *filename);
 int handle_output_redirection(char *filename, int append);
 char *construct_path(char *command, char **env);
+void execute_logic_commands(data_t *data,
+    logic_cmd_t *logic_cmds, int cmd_count);
+int handle_exclamation(char *line, data_t *data);
+void print_history(history_t *history);
+void add_to_history(history_t **history, char *line);
+logic_cmd_t *parse_logical_commands(char *line, int *cmd_count);
+char *reset_line(char **line);
 
 #endif

@@ -57,15 +57,6 @@ static char *update_line(char **line)
     return (*line);
 }
 
-static char *reset_line(char **line)
-{
-    if (*line != NULL) {
-        free(*line);
-        *line = NULL;
-    }
-    return (*line);
-}
-
 static void secure_spliting_semicolon(char **token, char **commands, int *i)
 {
     while (**token == ' ' || **token == '\t')
@@ -114,25 +105,46 @@ static int shell_pipe_loop(char **commands, data_t *data)
     return (x);
 }
 
+static char *read_and_prepare_line(data_t *data)
+{
+    char *line = update_line(NULL);
+
+    if (line)
+        add_to_history(&data->history, line);
+    if (handle_exclamation(line, data))
+        return NULL;
+    return line;
+}
+
+static int process_line(data_t *data, char *line)
+{
+    char **commands = split_semicolon(line, data);
+    int cmd_count = 0;
+    logic_cmd_t *logic_cmds;
+
+    if (commands == NULL)
+        return 84;
+    data->line = my_strdup(line);
+    logic_cmds = parse_logical_commands(line, &cmd_count);
+    execute_logic_commands(data, logic_cmds, cmd_count);
+    free(logic_cmds);
+    return 0;
+}
+
 int shell_loop(data_t *data)
 {
     char *line = NULL;
-    char **commands;
     int x = 0;
 
     while (1) {
-        line = update_line(&line);
+        line = read_and_prepare_line(data);
         if (line == NULL)
-            return (x);
-        commands = split_semicolon(line, data);
-        if (commands == NULL) {
-            return (84);
-        }
-        data->line = my_strdup(line);
-        x = shell_pipe_loop(commands, data);
+            continue;
+        if (process_line(data, line) == 84)
+            return 84;
         if (data->exit == 1)
             break;
         line = reset_line(&line);
     }
-    return (x);
+    return x;
 }

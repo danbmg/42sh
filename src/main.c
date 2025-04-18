@@ -28,6 +28,18 @@ void free_env_on_fail(char **new_env, int i)
     }
 }
 
+static void free_history(history_t *history)
+{
+    history_t *tmp;
+
+    while (history) {
+        tmp = history->next;
+        free(history->command);
+        free(history);
+        history = tmp;
+    }
+}
+
 int get_env_size(char **env)
 {
     int i = 0;
@@ -95,6 +107,7 @@ int main(int ac, char **av, char **env)
     if (return_val == 0)
         return (data->status / 256);
     free(data);
+    free_history(data->history);
     if (return_val == 139)
         my_printf("Segmentation fault (core dumped)\n");
     return (return_val);
