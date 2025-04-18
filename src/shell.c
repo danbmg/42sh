@@ -109,7 +109,8 @@ static char *read_and_prepare_line(data_t *data)
 {
     char *line = NULL;
 
-    update_line(&line);
+    if (update_line(&line) == NULL)
+        return NULL;
     if (line)
         add_to_history(&data->history, line);
     if (handle_exclamation(line, data))
@@ -140,7 +141,7 @@ int shell_loop(data_t *data)
     while (1) {
         line = read_and_prepare_line(data);
         if (line == NULL)
-            continue;
+            break;
         if (process_line(data, line) == 84)
             return 84;
         if (data->exit == 1)
