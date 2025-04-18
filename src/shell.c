@@ -113,8 +113,8 @@ static char *read_and_prepare_line(data_t *data)
         return NULL;
     if (line)
         add_to_history(&data->history, line);
-    if (handle_exclamation(line, data))
-        return NULL;
+    if (handle_exclamation(&line, data))
+        return line;
     return line;
 }
 
