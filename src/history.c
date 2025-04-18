@@ -68,36 +68,40 @@ logic_cmd_t *parse_logical_commands(char *line, int *cmd_count)
     return cmds;
 }
 
+static char *get_current_time_str(void)
+{
+    time_t raw_time;
+    struct tm *timeinfo;
+    char *buffer = malloc(6);
+
+    if (!buffer)
+        return NULL;
+    time(&raw_time);
+    timeinfo = localtime(&raw_time);
+    strftime(buffer, 6, "%H:%M", timeinfo);
+    return buffer;
+}
+
 void add_to_history(history_t **history, char *line)
 {
+    static int id_counter = 1;
     history_t *new = malloc(sizeof(history_t));
 
-    if (!line || !line[0])
-        return;
-    if (!new)
+    if (!line || !line[0] || !new)
         return;
     new->command = my_strdup(line);
+    new->id = id_counter;
+    id_counter++;
+    new->time_str = get_current_time_str();
     new->next = *history;
     *history = new;
 }
 
-void print_history(history_t *history)
+int handle_exclamation(char **line, data_t *data)
 {
-    int i = 1;
-    history_t *curr = history;
-
-    while (curr != NULL) {
-        my_printf("%d %s\n", i, curr->command);
-        curr = curr->next;
-        i++;
-    }
-}
-
-int handle_exclamation(char *line, data_t *data)
-{
-    if (line && my_strcmp(line, "!") == 0) {
+    if (*line && my_strcmp(*line, "!") == 0) {
         print_history(data->history);
-        line = reset_line(&line);
+        **line = '\0';
         return 1;
     }
     return 0;

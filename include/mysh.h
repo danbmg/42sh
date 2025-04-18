@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 #include <sys/wait.h>
 #include <sys/types.h>
@@ -25,6 +26,8 @@ typedef struct node_a {
 
 typedef struct history_s {
     char *command;
+    int id;
+    char *time_str;
     struct history_s *next;
 } history_t;
 
@@ -74,7 +77,7 @@ int handle_output_redirection(char *filename, int append);
 char *construct_path(char *command, char **env);
 void execute_logic_commands(data_t *data,
     logic_cmd_t *logic_cmds, int cmd_count);
-int handle_exclamation(char *line, data_t *data);
+int handle_exclamation(char **line, data_t *data);
 void print_history(history_t *history);
 void add_to_history(history_t **history, char *line);
 logic_cmd_t *parse_logical_commands(char *line, int *cmd_count);
