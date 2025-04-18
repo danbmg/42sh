@@ -107,8 +107,9 @@ static int shell_pipe_loop(char **commands, data_t *data)
 
 static char *read_and_prepare_line(data_t *data)
 {
-    char *line = update_line(NULL);
+    char *line = NULL;
 
+    update_line(&line);
     if (line)
         add_to_history(&data->history, line);
     if (handle_exclamation(line, data))
