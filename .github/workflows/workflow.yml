@@ -75,6 +75,9 @@ jobs:
       ACTOR: ${{ github.actor }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      - name: Wait for other jobs to finish
+        run: sleep 180
+
       - name: Get job statuses via API
         run: |
           RUN_ID="${{ github.run_id }}"
@@ -100,7 +103,9 @@ jobs:
           S4=$(get_status "Check Compilation")
           ERR=""
           if [ -f /tmp/test_results/all_tests.log ]; then
-            ERR=$(grep ": KO" /tmp/test_results/all_tests.log | head -n10 | sed 's/^/- /')
+            ERR=$(grep ": KO" /tmp/test_results/all_tests.log \
+              | head -n10 \
+              | sed 's/^/- /')
           fi
           STATUS="Statut des jobs:\n- Check Coding Style: $S1\n- Run Shell Tests: $S2\n- Run Coverage: $S3\n- Check Compilation: $S4\n"
           if [ -n "$ERR" ]; then
