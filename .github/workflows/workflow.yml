@@ -78,7 +78,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Wait for other jobs to finish
-        run: sleep 180
+        run: sleep 300
 
       - name: Install jq
         run: sudo apt-get update && sudo apt-get install -y jq
