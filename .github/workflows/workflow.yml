@@ -13,57 +13,48 @@ env:
 
 jobs:
   check_coding_style:
+    name: Check Coding Style
     runs-on: ubuntu-latest
     container: ghcr.io/epitech/coding-style-checker:latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Run coding style checker
         run: check.sh "$(pwd)" "$(pwd)"
-
       - name: Display coding style errors
         run: |
           if grep -q ":" coding-style-reports.log; then
             cat coding-style-reports.log
             exit 1
-          else
-            echo "No coding style errors found."
           fi
 
   run_tests:
+    name: Run Shell Tests
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Run shell tests
         run: timeout 120 make shell_tests_all
 
   run_coverage:
+    name: Run Coverage
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Run unit tests with coverage
         run: make tests_run
 
   check_program_compilation:
+    name: Check Compilation
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Compile program
         run: timeout 30 make
-
       - name: Clean build files
         run: make clean
-
       - name: Verify executables
         run: |
           for exe in $(echo "$EXECUTABLES" | tr ',' ' '); do
@@ -74,38 +65,51 @@ jobs:
           done
 
   notify_discord:
+    name: Notify Discord
     runs-on: ubuntu-latest
     if: always()
+    env:
+      DISCORD_WEBHOOK_URL: https://discord.com/api/webhooks/1363128366106153030/9HDXFFDrO9M4yXGLEItCqIxa1lIIoWIChBv6-OZqtpXNIeipKK1ryiEyb_VqUjEapzyP
+      REPO: ${{ github.repository }}
+      REF: ${{ github.ref_name }}
+      ACTOR: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Lire les tests échoués (si existants)
+      - name: Get job statuses via API
         run: |
-          ERRORS=""
+          RUN_ID="${{ github.run_id }}"
+          JOBS_JSON=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" \
+            "https://api.github.com/repos/$REPO/actions/runs/$RUN_ID/jobs")
+          get_status() {
+            local NAME="$1"
+            local C=$(echo "$JOBS_JSON" \
+              | grep -A3 "\"name\": \"$NAME\"" \
+              | grep "\"conclusion\"" \
+              | head -n1 \
+              | sed -E 's/.*"([^"]+)".*/\1/')
+            case "$C" in
+              success) echo "✅" ;;
+              failure) echo "❌" ;;
+              cancelled) echo "🚫" ;;
+              *) echo "❔" ;;
+            esac
+          }
+          S1=$(get_status "Check Coding Style")
+          S2=$(get_status "Run Shell Tests")
+          S3=$(get_status "Run Coverage")
+          S4=$(get_status "Check Compilation")
+          ERR=""
           if [ -f /tmp/test_results/all_tests.log ]; then
-            ERRORS=$(grep ": KO" /tmp/test_results/all_tests.log | head -n 10 | sed 's/^/- /')
+            ERR=$(grep ": KO" /tmp/test_results/all_tests.log | head -n10 | sed 's/^/- /')
           fi
-          echo "TEST_ERRORS<<EOF" >> $GITHUB_ENV
-          echo "$ERRORS"       >> $GITHUB_ENV
-          echo "EOF"           >> $GITHUB_ENV
-
-      - name: Envoyer la notification Discord
-        env:
-          DISCORD_WEBHOOK_URL: https://discord.com/api/webhooks/1363128366106153030/9HDXFFDrO9M4yXGLEItCqIxa1lIIoWIChBv6-OZqtpXNIeipKK1ryiEyb_VqUjEapzyP
-        run: |
-          STATUS="Statut des jobs :\n- Coding style : inconnu\n- Compilation : inconnu\n- Couverture : inconnu\n- Tests shell : inconnu"
-
-          if [ -z "$TEST_ERRORS" ]; then
-            ERR_SECTION="✅ Tous les tests sont passés ou indisponibles."
+          STATUS="Statut des jobs:\n- Check Coding Style: $S1\n- Run Shell Tests: $S2\n- Run Coverage: $S3\n- Check Compilation: $S4\n"
+          if [ -n "$ERR" ]; then
+            ERRMSG="**Tests échoués :**\n$ERR"
           else
-            ERR_SECTION="❌ Tests échoués :\n$TEST_ERRORS"
+            ERRMSG="✅ Aucun test échoué ou log indisponible."
           fi
-
-          PAYLOAD=$(printf '{"content":"📢 Workflow lancé sur *%s*\nBranch : `%s`\nAuteur : `%s`\n\n%s\n\n%s"}' \
-            "${GITHUB_REPOSITORY}" "${GITHUB_REF_NAME}" "${GITHUB_ACTOR}" "$STATUS" "$ERR_SECTION")
-
+          MSG="📢 **Workflow**: $REPO\n🏷 Branch: \`$REF\`\n👤 Actor: \`$ACTOR\`\n\n$STATUS\n$ERRMSG"
           curl -H "Content-Type: application/json" \
             -X POST \
-            -d "$PAYLOAD" \
+            -d "$(printf '{"content":"%s"}' "$MSG")" \
             "$DISCORD_WEBHOOK_URL"
