@@ -75,10 +75,37 @@ jobs:
 
   notify_discord:
     runs-on: ubuntu-latest
+    if: always()
     steps:
-      - name: Send Discord notification
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Lire les tests échoués (si existants)
         run: |
+          ERRORS=""
+          if [ -f /tmp/test_results/all_tests.log ]; then
+            ERRORS=$(grep ": KO" /tmp/test_results/all_tests.log | head -n 10 | sed 's/^/- /')
+          fi
+          echo "TEST_ERRORS<<EOF" >> $GITHUB_ENV
+          echo "$ERRORS"       >> $GITHUB_ENV
+          echo "EOF"           >> $GITHUB_ENV
+
+      - name: Envoyer la notification Discord
+        env:
+          DISCORD_WEBHOOK_URL: https://discord.com/api/webhooks/1363128366106153030/9HDXFFDrO9M4yXGLEItCqIxa1lIIoWIChBv6-OZqtpXNIeipKK1ryiEyb_VqUjEapzyP
+        run: |
+          STATUS="Statut des jobs :\n- Coding style : inconnu\n- Compilation : inconnu\n- Couverture : inconnu\n- Tests shell : inconnu"
+
+          if [ -z "$TEST_ERRORS" ]; then
+            ERR_SECTION="✅ Tous les tests sont passés ou indisponibles."
+          else
+            ERR_SECTION="❌ Tests échoués :\n$TEST_ERRORS"
+          fi
+
+          PAYLOAD=$(printf '{"content":"📢 Workflow lancé sur *%s*\nBranch : `%s`\nAuteur : `%s`\n\n%s\n\n%s"}' \
+            "${GITHUB_REPOSITORY}" "${GITHUB_REF_NAME}" "${GITHUB_ACTOR}" "$STATUS" "$ERR_SECTION")
+
           curl -H "Content-Type: application/json" \
             -X POST \
-            -d "{\"content\": \"🚀 Workflow lancé sur *${{ github.repository }}* → branche *${{ github.ref_name }}* par *${{ github.actor }}*\"}" \
-            https://discord.com/api/webhooks/1363128366106153030/9HDXFFDrO9M4yXGLEItCqIxa1lIIoWIChBv6-OZqtpXNIeipKK1ryiEyb_VqUjEapzyP
+            -d "$PAYLOAD" \
+            "$DISCORD_WEBHOOK_URL"
