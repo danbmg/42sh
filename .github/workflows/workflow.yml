@@ -10,51 +10,61 @@ on:
 
 env:
   EXECUTABLES: "42sh"
+  DISCORD_WEBHOOK_URL: "https://discord.com/api/webhooks/1363128366106153030/9HDXFFDrO9M4yXGLEItCqIxa1lIIoWIChBv6-OZqtpXNIeipKK1ryiEyb_VqUjEapzyP"
 
 jobs:
   check_coding_style:
-    name: Check Coding Style
     runs-on: ubuntu-latest
     container: ghcr.io/epitech/coding-style-checker:latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Run coding style checker
         run: check.sh "$(pwd)" "$(pwd)"
+
       - name: Display coding style errors
         run: |
           if grep -q ":" coding-style-reports.log; then
             cat coding-style-reports.log
             exit 1
+          else
+            echo "No coding style errors found."
           fi
 
   run_tests:
-    name: Run Shell Tests
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Run shell tests
         run: timeout 120 make shell_tests_all
 
   run_coverage:
-    name: Run Coverage
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Run unit tests with coverage
         run: make tests_run
 
   check_program_compilation:
-    name: Check Compilation
     runs-on: ubuntu-latest
     container: epitechcontent/epitest-docker:latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Compile program
         run: timeout 30 make
+
       - name: Clean build files
         run: make clean
+
       - name: Verify executables
         run: |
           for exe in $(echo "$EXECUTABLES" | tr ',' ' '); do
@@ -65,56 +75,44 @@ jobs:
           done
 
   notify_discord:
-    name: Notify Discord
     runs-on: ubuntu-latest
-    if: always()
-    env:
-      DISCORD_WEBHOOK_URL: https://discord.com/api/webhooks/1363128366106153030/9HDXFFDrO9M4yXGLEItCqIxa1lIIoWIChBv6-OZqtpXNIeipKK1ryiEyb_VqUjEapzyP
-      REPO: ${{ github.repository }}
-      REF: ${{ github.ref_name }}
-      ACTOR: ${{ github.actor }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Wait for other jobs to finish
         run: sleep 180
 
-      - name: Get job statuses via API
+      - name: Install jq
+        run: sudo apt-get update && sudo apt-get install -y jq
+
+      - name: Get job statuses via GitHub API
+        id: get_statuses
         run: |
-          RUN_ID="${{ github.run_id }}"
-          JOBS_JSON=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" \
-            "https://api.github.com/repos/$REPO/actions/runs/$RUN_ID/jobs")
-          get_status() {
-            local NAME="$1"
-            local C=$(echo "$JOBS_JSON" \
-              | grep -A3 "\"name\": \"$NAME\"" \
-              | grep "\"conclusion\"" \
-              | head -n1 \
-              | sed -E 's/.*"([^"]+)".*/\1/')
-            case "$C" in
-              success) echo "✅" ;;
-              failure) echo "❌" ;;
-              cancelled) echo "🚫" ;;
-              *) echo "❔" ;;
-            esac
-          }
-          S1=$(get_status "Check Coding Style")
-          S2=$(get_status "Run Shell Tests")
-          S3=$(get_status "Run Coverage")
-          S4=$(get_status "Check Compilation")
-          ERR=""
-          if [ -f /tmp/test_results/all_tests.log ]; then
-            ERR=$(grep ": KO" /tmp/test_results/all_tests.log \
-              | head -n10 \
-              | sed 's/^/- /')
-          fi
-          STATUS="Statut des jobs:\n- Check Coding Style: $S1\n- Run Shell Tests: $S2\n- Run Coverage: $S3\n- Check Compilation: $S4\n"
-          if [ -n "$ERR" ]; then
-            ERRMSG="**Tests échoués :**\n$ERR"
-          else
-            ERRMSG="✅ Aucun test échoué ou log indisponible."
-          fi
-          MSG="📢 **Workflow**: $REPO\n🏷 Branch: \`$REF\`\n👤 Actor: \`$ACTOR\`\n\n$STATUS\n$ERRMSG"
-          curl -H "Content-Type: application/json" \
-            -X POST \
-            -d "$(printf '{"content":"%s"}' "$MSG")" \
-            "$DISCORD_WEBHOOK_URL"
+          # récupère le JSON complet
+          JOBS_JSON=$(
+            curl -s \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+              https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs
+          )
+          # extrait "nom de job : statut (completed/queued etc. ou success/failure)"
+          STATUS_LINES=$(echo "$JOBS_JSON" \
+            | jq -r '.jobs[] | "- \(.name): \(.conclusion // .status)"'
+          )
+          # le stocke dans la sortie du step
+          echo "statuses<<EOF" >> $GITHUB_OUTPUT
+          echo "$STATUS_LINES"        >> $GITHUB_OUTPUT
+          echo "EOF"                  >> $GITHUB_OUTPUT
+
+      - name: Notify Discord
+        run: |
+          # extrait le nom de la branche
+          BRANCH=$(echo "$GITHUB_REF" | awk -F'/' '{print $NF}')
+          # construit et envoie le payload
+          curl -H "Content-Type: application/json" -X POST \
+            -d "$(jq -n \
+                --arg repo   "$GITHUB_REPOSITORY" \
+                --arg branch "$BRANCH" \
+                --arg actor  "$GITHUB_ACTOR" \
+                --arg lines  "${{ steps.get_statuses.outputs.statuses }}" \
+                '{content: "📢 Workflow: \($repo)\n🏷 Branch: \($branch)\n👤 Actor: \($actor)\n\nStatut des jobs:\n\($lines)"}' \
+              )" \
+            $DISCORD_WEBHOOK_URL
