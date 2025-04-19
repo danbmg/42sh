@@ -73,13 +73,12 @@ jobs:
             fi
           done
 
-          notify_discord:
-            runs-on: ubuntu-latest
-            steps:
-              - name: Send Discord notification
-                run: |
-                  curl -H "Content-Type: application/json" \
-                    -X POST \
-                    -d "{\"content\": \"Workflow lancé sur *${{ github.repository }}* → branche *${{ github.ref_name }}* par *${{ github.actor }}*\"}" \
-                    https://discord.com/api/webhooks/1363128366106153030/9HDXFFDrO9M4yXGLEItCqIxa1lIIoWIChBv6-OZqtpXNIeipKK1ryiEyb_VqUjEapzyP
-        
+  notify_discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord notification
+        run: |
+          curl -H "Content-Type: application/json" \
+            -X POST \
+            -d "{\"content\": \"🚀 Workflow lancé sur *${{ github.repository }}* → branche *${{ github.ref_name }}* par *${{ github.actor }}*\"}" \
+            https://discord.com/api/webhooks/1363128366106153030/9HDXFFDrO9M4yXGLEItCqIxa1lIIoWIChBv6-OZqtpXNIeipKK1ryiEyb_VqUjEapzyP
