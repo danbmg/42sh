@@ -19,10 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Run coding style checker
         run: check.sh "$(pwd)" "$(pwd)"
-
       - name: Display coding style errors
         run: |
           if grep -q ":" coding-style-reports.log; then
@@ -38,7 +36,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Run shell tests
         run: timeout 120 make shell_tests_all
 
@@ -48,7 +45,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Run unit tests with coverage
         run: make tests_run
 
@@ -58,13 +54,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Compile program
         run: timeout 30 make
-
       - name: Clean build files
         run: make clean
-
       - name: Verify executables
         run: |
           for exe in $(echo "$EXECUTABLES" | tr ',' ' '); do
@@ -75,6 +68,7 @@ jobs:
           done
 
   notify_discord:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Wait for other jobs to finish
@@ -86,27 +80,22 @@ jobs:
       - name: Get job statuses via GitHub API
         id: get_statuses
         run: |
-          # récupère le JSON complet
           JOBS_JSON=$(
             curl -s \
               -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
               https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs
           )
-          # extrait "nom de job : statut (completed/queued etc. ou success/failure)"
           STATUS_LINES=$(echo "$JOBS_JSON" \
             | jq -r '.jobs[] | "- \(.name): \(.conclusion // .status)"'
           )
-          # le stocke dans la sortie du step
           echo "statuses<<EOF" >> $GITHUB_OUTPUT
           echo "$STATUS_LINES"        >> $GITHUB_OUTPUT
           echo "EOF"                  >> $GITHUB_OUTPUT
 
       - name: Notify Discord
         run: |
-          # extrait le nom de la branche
           BRANCH=$(echo "$GITHUB_REF" | awk -F'/' '{print $NF}')
-          # construit et envoie le payload
           curl -H "Content-Type: application/json" -X POST \
             -d "$(jq -n \
                 --arg repo   "$GITHUB_REPOSITORY" \
