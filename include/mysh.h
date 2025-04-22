@@ -18,6 +18,7 @@
 
 #ifndef MYSH_H_
     #define MYSH_H_
+    #define MAX_CMD_COUNT 10
 
 typedef struct node_a {
     char *word;
@@ -82,5 +83,7 @@ void print_history(history_t *history);
 void add_to_history(history_t **history, char *line);
 logic_cmd_t *parse_logical_commands(char *line, int *cmd_count);
 char *reset_line(char **line);
+int builtin_cd(char **args, char ***env);
+
 
 #endif
