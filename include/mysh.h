@@ -42,6 +42,12 @@ typedef struct {
     logic_op_t op;
 } logic_cmd_t;
 
+typedef struct alias_s {
+    char *name;
+    char *command;
+    struct alias_s *next;
+} alias_t;
+
 typedef struct data_a {
     char **my_env;
     char *line;
@@ -51,6 +57,7 @@ typedef struct data_a {
     int status_pipe1;
     int status_pipe2;
     history_t *history;
+    alias_t *alias_list;
 } data_t;
 
 int shell_loop(data_t *data);
@@ -65,6 +72,7 @@ int execute_command(char **args, char ***env, data_t *data);
 int is_builtin(char **args, data_t *data);
 int get_env_size(char **env);
 void free_env(char **env);
+char **has_alias(char **args, data_t *data);
 
 // Builtin functions
 

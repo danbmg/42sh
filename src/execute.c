@@ -74,6 +74,7 @@ int execute_command(char **args, char ***env, data_t *data)
 {
     pid_t id;
     int signal;
+    args = has_alias(args, data);
     int x = is_builtin(args, data);
 
     if (x == 1)
@@ -97,6 +98,7 @@ int execute_command(char **args, char ***env, data_t *data)
 int execute_core(data_t *data, char **args)
 {
     int x = 0;
+
 
     if (has_pipe(args) == 1) {
         x = execute_with_pipe(args, &data->my_env, data);
