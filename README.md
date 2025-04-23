@@ -39,7 +39,7 @@ make re         # Recompile entièrement
 ## Lancer le shell
 
 ```bash
-./mysh
+./42sh
 ```
 
 ## Tests
@@ -64,7 +64,7 @@ make shell_tests_all
 ├── src/               # Sources principales
 ├── tests/             # Tests unitaires
 ├── Makefile           # Compilation
-└── mysh               # Binaire compilé
+└── 42sh               # Binaire compilé
 ```
 
 ## Contributeurs
