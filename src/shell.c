@@ -89,22 +89,6 @@ static char **split_semicolon(char *line, data_t *data)
     return commands;
 }
 
-static int shell_pipe_loop(char **commands, data_t *data)
-{
-    char **args;
-    int x = 0;
-
-    for (int i = 0; i < data->nb_command; i++) {
-        args = tokenize_str(commands[i]);
-        if (args == NULL || args[0] == NULL) {
-            free(args);
-            continue;
-        }
-        x = execute_core(data, args);
-    }
-    return (x);
-}
-
 static char *read_and_prepare_line(data_t *data)
 {
     char *line = NULL;
