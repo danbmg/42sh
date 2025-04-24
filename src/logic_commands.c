@@ -55,11 +55,13 @@ void execute_logic_commands_core(data_t *data,
     for (int i = 0; i < cmd_count; i++) {
         logic_cmds[i].command = str_trim(logic_cmds[i].command);
         args = tokenize_str(logic_cmds[i].command);
-        if ((!args || !args[0]) || is_builtin(args, data)) {
+        if (!args || !args[0]) {
             free(args);
             continue;
         }
-        status = execute_core(data, args);
+        status = is_builtin(args, data);
+        if (status == 0)
+            status = execute_core(data, args);
         free(args);
         if (logic_cmds[i].op == OP_AND && status != 0)
             break;
