@@ -46,6 +46,15 @@ void cleanup_commands(char **commands)
     free(commands);
 }
 
+static int check_status(int status)
+{
+    if (status == 42)
+        return 0;
+    if (status == 84)
+        return 1;
+    return status;
+}
+
 void execute_logic_commands_core(data_t *data,
     logic_cmd_t *logic_cmds, int cmd_count)
 {
@@ -59,15 +68,15 @@ void execute_logic_commands_core(data_t *data,
             free(args);
             continue;
         }
-        status = is_builtin(args, data);
-        if (status == 0) {
-            status = execute_core(data, args);
-        }
-        free(args);
-        if (logic_cmds[i].op == OP_AND && status != 0)
-            break;
-        if (logic_cmds[i].op == OP_OR && status == 0)
-            break;
+    status = is_builtin(args, data);
+    if (status != 42 && status != 84)
+        status = execute_core(data, args);
+    status = check_status(status);
+    free(args);
+    if (logic_cmds[i].op == OP_AND && status != 0)
+        break;
+    if (logic_cmds[i].op == OP_OR && status == 0)
+        break;
     }
 }
 
