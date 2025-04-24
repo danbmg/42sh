@@ -150,8 +150,8 @@ int is_builtin(char **args, data_t *data)
         return 1;
     }
     if (my_strcmp(args[0], "cd") == 0) {
-        if (builtin_cd(args, &data->my_env) == 1)
-            return 1;
+        if (my_strcmp(args[0], "cd") == 0)
+            return (builtin_cd(args, &data->my_env) == 0) ? 42 : 84;
     }
     if (my_strcmp(args[0], "setenv") == 0) {
         if (builtin_setenv(data->line, &data->my_env) == 84)
