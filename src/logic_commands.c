@@ -60,8 +60,9 @@ void execute_logic_commands_core(data_t *data,
             continue;
         }
         status = is_builtin(args, data);
-        if (status == 0)
+        if (status == 0) {
             status = execute_core(data, args);
+        }
         free(args);
         if (logic_cmds[i].op == OP_AND && status != 0)
             break;
