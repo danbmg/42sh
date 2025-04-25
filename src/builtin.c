@@ -150,17 +150,17 @@ int is_builtin(char **args, data_t *data)
         return 1;
     }
     if (my_strcmp(args[0], "cd") == 0) {
-        builtin_cd(args, &data->my_env);
-        return 1;
+        if (my_strcmp(args[0], "cd") == 0)
+            return (builtin_cd(args, &data->my_env) == 0) ? 42 : 84;
     }
     if (my_strcmp(args[0], "setenv") == 0) {
         if (builtin_setenv(data->line, &data->my_env) == 84)
             return 84;
-        return 1;
+        return 0;
     }
     if (my_strcmp(args[0], "unsetenv") == 0) {
         builtin_unsetenv(data->line, &data->my_env);
-        return 1;
+        return 0;
     }
     if (my_strcmp(args[0], "false") == 0)
         return 1;

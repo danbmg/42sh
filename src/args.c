@@ -7,6 +7,21 @@
 
 #include "../include/mysh.h"
 
+void remove_parentheses(char *str)
+{
+    int i = 0;
+    int j = 0;
+
+    while (str[i]) {
+        if (str[i] != '(' && str[i] != ')') {
+            str[j] = str[i];
+            j++;
+        }
+        i++;
+    }
+    str[j] = '\0';
+}
+
 static char **list_to_tab(node_t *head)
 {
     int i;
