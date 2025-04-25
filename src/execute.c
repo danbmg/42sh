@@ -76,7 +76,7 @@ int execute_command(char **args, char ***env, data_t *data)
     int signal;
     int x = is_builtin(args, data);
 
-    if (x == 1)
+    if (x == 1 || x == 42)
         return (0);
     if (x == 84)
         return (1);
