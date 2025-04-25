@@ -89,30 +89,16 @@ static char **split_semicolon(char *line, data_t *data)
     return commands;
 }
 
-static int shell_pipe_loop(char **commands, data_t *data)
-{
-    char **args;
-    int x = 0;
-
-    for (int i = 0; i < data->nb_command; i++) {
-        args = tokenize_str(commands[i]);
-        if (args == NULL || args[0] == NULL) {
-            free(args);
-            continue;
-        }
-        x = execute_core(data, args);
-    }
-    return (x);
-}
-
 static char *read_and_prepare_line(data_t *data)
 {
     char *line = NULL;
 
     if (update_line(&line) == NULL)
         return NULL;
-    if (line)
+    if (line) {
+        remove_parentheses(line);
         add_to_history(&data->history, line);
+    }
     if (handle_exclamation(&line, data))
         return line;
     return line;
@@ -127,9 +113,13 @@ static int process_line(data_t *data, char *line)
     if (commands == NULL)
         return 84;
     data->line = my_strdup(line);
-    logic_cmds = parse_logical_commands(line, &cmd_count);
-    execute_logic_commands(data, logic_cmds, cmd_count);
-    free(logic_cmds);
+    for (int i = 0; commands[i] != NULL; i++) {
+        logic_cmds = parse_logical_commands(commands[i], &cmd_count);
+        execute_logic_commands(data, logic_cmds, cmd_count);
+        free(logic_cmds);
+        if (data->exit == 1)
+            break;
+    }
     return 0;
 }
 
