@@ -76,7 +76,7 @@ int execute_command(char **args, char ***env, data_t *data)
     int signal;
     int x = is_builtin(args, data);
 
-    if (x == 1)
+    if (x == 1 || x == 42)
         return (0);
     if (x == 84)
         return (1);
@@ -97,6 +97,7 @@ int execute_command(char **args, char ***env, data_t *data)
 int execute_core(data_t *data, char **args)
 {
     int x = 0;
+    int status;
 
     if (has_pipe(args) == 1) {
         x = execute_with_pipe(args, &data->my_env, data);
@@ -104,6 +105,7 @@ int execute_core(data_t *data, char **args)
             return (1);
         return (x);
     } else {
-        return (execute_command(args, &data->my_env, data));
+        status = execute_command(args, &data->my_env, data);
+        return status;
     }
 }

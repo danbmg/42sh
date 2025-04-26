@@ -99,18 +99,18 @@ int execute_with_pipe(char **args, char ***env, data_t *data)
     pid_t pid1;
     pid_t pid2;
 
-    if (test_args(args) == 1)
+    if (test_args(args) == 1 || create_pipe(pipe_fd) != 0)
         return (1);
     cmd2 = split_pipe_args(args);
     if (cmd2 == NULL)
         return execute_command(args, env, data);
-    if (create_pipe(pipe_fd) != 0)
-        return (84);
     pid1 = execute_first_command(args, pipe_fd, env, data);
     pid2 = execute_second_command(cmd2, pipe_fd, env, data);
     close(pipe_fd[0]);
     close(pipe_fd[1]);
     waitpid(pid1, &data->status_pipe1, 0);
     waitpid(pid2, &data->status_pipe2, 0);
-    return (0);
+    if (my_strcmp(cmd2[0], "cd") == 0)
+        return is_builtin(cmd2, data);
+    return 0;
 }

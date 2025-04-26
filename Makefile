@@ -17,9 +17,11 @@ SRC     =   src/main.c \
             src/execute_pipe.c \
             src/builtin.c \
             src/unsetenv.c \
+			src/builtin_cd.c	\
 			src/print_history.c	\
 			src/logic_commands.c	\
 			src/history.c	\
+			src/verif_logical_command.c	\
             src/redirection/redirection.c \
             src/path_manager.c	\
 			src/locale_var/set_unset.c

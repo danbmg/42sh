@@ -143,48 +143,26 @@ int builtin_setenv(char *cmd_line, char ***env)
     return (get_env_line(args, env));
 }
 
-int builtin_cd(char *path, char ***env)
-{
-    static char old_pwd[1024];
-    char temp_pwd[1024];
-    int x;
-
-    if (my_strlen(path) == 4 && path[3] == '-') {
-        getcwd(temp_pwd, 1024);
-        chdir(old_pwd);
-        my_printf("%s\n", old_pwd);
-        my_strcpy(old_pwd, temp_pwd);
-        return (0);
-    }
-    if (my_strlen(path) >= 3) {
-        getcwd(old_pwd, 1024);
-        x = chdir(path + 3);
-        if (x != 0) {
-            my_printf("%s: Not a directory.\n", path + 3);
-            return (1);
-        }
-        return (0);
-    }
-}
-
 int is_builtin(char **args, data_t *data)
 {
     if (my_strcmp(args[0], "exit") == 0) {
         data->exit = 1;
-        return (1);
+        return 1;
     }
     if (my_strcmp(args[0], "cd") == 0) {
-        builtin_cd(data->line, &data->my_env);
-        return (1);
+        if (my_strcmp(args[0], "cd") == 0)
+            return (builtin_cd(args, &data->my_env) == 0) ? 42 : 84;
     }
     if (my_strcmp(args[0], "setenv") == 0) {
         if (builtin_setenv(data->line, &data->my_env) == 84)
-            return (84);
-        return (1);
+            return 84;
+        return 0;
     }
     if (my_strcmp(args[0], "unsetenv") == 0) {
         builtin_unsetenv(data->line, &data->my_env);
-        return (1);
+        return 0;
     }
+    if (my_strcmp(args[0], "false") == 0)
+        return 1;
     return (is_local(args, data));
 }

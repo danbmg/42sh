@@ -7,6 +7,7 @@
 
 #include "../include/mysh.h"
 
+
 char *check_if_local(char *token, local_t *local)
 {
     local_t *temp_local = local;
@@ -23,6 +24,21 @@ char *check_if_local(char *token, local_t *local)
         temp_local = temp_local->next;
     }
     return token;
+}
+
+void remove_parentheses(char *str)
+{
+    int i = 0;
+    int j = 0;
+
+    while (str[i]) {
+        if (str[i] != '(' && str[i] != ')') {
+            str[j] = str[i];
+            j++;
+        }
+        i++;
+    }
+    str[j] = '\0';
 }
 
 static char **list_to_tab(node_t *head)
