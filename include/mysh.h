@@ -42,8 +42,15 @@ typedef struct {
     logic_op_t op;
 } logic_cmd_t;
 
+typedef struct local_s {
+    char *name;
+    char *value;
+    struct local_s *next;
+} local_t;
+
 typedef struct data_a {
     char **my_env;
+    local_t *my_local;
     char *line;
     int nb_command;
     int exit;
@@ -54,7 +61,7 @@ typedef struct data_a {
 } data_t;
 
 int shell_loop(data_t *data);
-char **tokenize_str(char *cmd_line);
+char **tokenize_str(char *cmd_line, data_t *data);
 int get_lenght_list(node_t *head);
 void free_list(node_t *head);
 int add_to_list(node_t **head, char *token);
@@ -82,5 +89,8 @@ void print_history(history_t *history);
 void add_to_history(history_t **history, char *line);
 logic_cmd_t *parse_logical_commands(char *line, int *cmd_count);
 char *reset_line(char **line);
+
+int is_local(char **args, data_t *data);
+void free_local(local_t **my_local);
 
 #endif

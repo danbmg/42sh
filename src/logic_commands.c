@@ -14,7 +14,7 @@ void execute_logic_commands(data_t *data,
     int status;
 
     for (int i = 0; i < cmd_count; i++) {
-        args = tokenize_str(logic_cmds[i].command);
+        args = tokenize_str(logic_cmds[i].command, data);
         if (!args || !args[0]) {
             free(args);
             continue;

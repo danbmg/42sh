@@ -186,5 +186,5 @@ int is_builtin(char **args, data_t *data)
         builtin_unsetenv(data->line, &data->my_env);
         return (1);
     }
-    return (0);
+    return (is_local(args, data));
 }

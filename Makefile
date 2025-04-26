@@ -21,7 +21,8 @@ SRC     =   src/main.c \
 			src/logic_commands.c	\
 			src/history.c	\
             src/redirection/redirection.c \
-            src/path_manager.c
+            src/path_manager.c	\
+			src/locale_var/set_unset.c
 
 SRC_TEST = tests/test.c
 
