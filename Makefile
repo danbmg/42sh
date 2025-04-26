@@ -21,6 +21,7 @@ SRC     =   src/main.c \
 			src/print_history.c	\
 			src/logic_commands.c	\
 			src/history.c	\
+			src/verif_logical_command.c	\
             src/redirection/redirection.c \
             src/path_manager.c
 

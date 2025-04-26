@@ -16,32 +16,13 @@ char *reset_line(char **line)
     return (*line);
 }
 
-static logic_op_t detect_operator(char **ptr)
-{
-    if ((*ptr)[0] == '&' && (*ptr)[1] == '&') {
-        (*ptr)[0] = '\0';
-        (*ptr)++;
-        (*ptr)[0] = '\0';
-        (*ptr)++;
-        return OP_AND;
-    }
-    if ((*ptr)[0] == '|' && (*ptr)[1] == '|') {
-        (*ptr)[0] = '\0';
-        (*ptr)++;
-        (*ptr)[0] = '\0';
-        (*ptr)++;
-        return OP_OR;
-    }
-    return OP_NONE;
-}
-
-static void skip_spaces(char **ptr)
+void skip_spaces(char **ptr)
 {
     while (**ptr == ' ')
         (*ptr)++;
 }
 
-static char *extract_command(char **ptr)
+char *extract_command(char **ptr)
 {
     char *start = *ptr;
 
@@ -50,22 +31,6 @@ static char *extract_command(char **ptr)
         (*ptr)++;
     }
     return start;
-}
-
-logic_cmd_t *parse_logical_commands(char *line, int *cmd_count)
-{
-    logic_cmd_t *cmds = malloc(sizeof(logic_cmd_t) * 128);
-    char *ptr = line;
-    int i = 0;
-
-    while (*ptr) {
-        cmds[i].command = extract_command(&ptr);
-        cmds[i].op = detect_operator(&ptr);
-        skip_spaces(&ptr);
-        i++;
-    }
-    *cmd_count = i;
-    return cmds;
 }
 
 static char *get_current_time_str(void)
