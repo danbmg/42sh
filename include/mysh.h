@@ -55,6 +55,8 @@ typedef struct data_a {
 } data_t;
 
 void remove_parentheses(char *str);
+void skip_spaces(char **ptr);
+char *extract_command(char **ptr);
 int shell_loop(data_t *data);
 char **tokenize_str(char *cmd_line);
 int get_lenght_list(node_t *head);
