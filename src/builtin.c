@@ -164,5 +164,5 @@ int is_builtin(char **args, data_t *data)
     }
     if (my_strcmp(args[0], "false") == 0)
         return 1;
-    return 0;
+    return (is_local(args, data));
 }

@@ -63,20 +63,20 @@ void execute_logic_commands_core(data_t *data,
 
     for (int i = 0; i < cmd_count; i++) {
         logic_cmds[i].command = str_trim(logic_cmds[i].command);
-        args = tokenize_str(logic_cmds[i].command);
+        args = tokenize_str(logic_cmds[i].command, data);
         if (!args || !args[0]) {
             free(args);
             continue;
         }
-    status = is_builtin(args, data);
-    if (status != 42 && status != 84)
-        status = execute_core(data, args);
-    status = check_status(status);
-    free(args);
-    if (logic_cmds[i].op == OP_AND && status != 0)
-        break;
-    if (logic_cmds[i].op == OP_OR && status == 0)
-        break;
+        status = is_builtin(args, data);
+        if (status != 42 && status != 84)
+            status = execute_core(data, args);
+        status = check_status(status);
+        free(args);
+        if (logic_cmds[i].op == OP_AND && status != 0)
+            break;
+        if (logic_cmds[i].op == OP_OR && status == 0)
+            break;
     }
 }
 

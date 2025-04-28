@@ -86,6 +86,7 @@ static data_t *init_struct(char **env)
         free(new_data);
         return NULL;
     }
+    new_data->my_local = NULL;
     new_data->nb_command = 0;
     new_data->exit = 0;
     new_data->line = NULL;
@@ -106,8 +107,9 @@ int main(int ac, char **av, char **env)
     free_env(data->my_env);
     if (return_val == 0)
         return (data->status / 256);
-    free(data);
     free_history(data->history);
+    free_local(&data->my_local);
+    free(data);
     if (return_val == 139)
         my_printf("Segmentation fault (core dumped)\n");
     return (return_val);

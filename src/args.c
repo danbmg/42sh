@@ -7,6 +7,25 @@
 
 #include "../include/mysh.h"
 
+
+char *check_if_local(char *token, local_t *local)
+{
+    local_t *temp_local = local;
+    char *name;
+
+    if (token == NULL)
+        return NULL;
+    if (token[0] != '$')
+        return token;
+    name = token + 1;
+    while (temp_local != NULL) {
+        if (my_strcmp(temp_local->name, name) == 0)
+            return my_strdup(temp_local->value);
+        temp_local = temp_local->next;
+    }
+    return token;
+}
+
 void remove_parentheses(char *str)
 {
     int i = 0;
@@ -40,15 +59,17 @@ static char **list_to_tab(node_t *head)
     return (args);
 }
 
-char **tokenize_str(char *cmd_line)
+char **tokenize_str(char *cmd_line, data_t *data)
 {
     node_t *head = NULL;
     char *token = strtok(cmd_line, " \t");
 
+    token = check_if_local(token, data->my_local);
     if (token != NULL)
         add_to_list(&head, token);
     while (token != NULL) {
         token = strtok(NULL, " \t");
+        token = check_if_local(token, data->my_local);
         add_to_list(&head, token);
     }
     head = reverse_list(head);

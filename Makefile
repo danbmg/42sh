@@ -23,7 +23,8 @@ SRC     =   src/main.c \
 			src/history.c	\
 			src/verif_logical_command.c	\
             src/redirection/redirection.c \
-            src/path_manager.c
+            src/path_manager.c	\
+			src/locale_var/set_unset.c
 
 SRC_TEST = tests/test.c
 
