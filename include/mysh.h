@@ -94,7 +94,8 @@ void add_to_history(history_t **history, char *line);
 logic_cmd_t *parse_logical_commands(char *line, int *cmd_count);
 char *reset_line(char **line);
 int builtin_cd(char **args, char ***env);
-
+char **apply_magic_quotes(char **args);
+int check_unmatched_quotes(char **args);
 
 int is_local(char **args, data_t *data);
 void free_local(local_t **my_local);
