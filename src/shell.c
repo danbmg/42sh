@@ -118,7 +118,8 @@ static int process_line(data_t *data, char *line)
         if (logic_cmds == NULL) {
             return 1;
         }
-        execute_logic_commands(data, logic_cmds, cmd_count);
+        if (execute_logic_commands(data, logic_cmds, cmd_count) == 1)
+            return 1;
         free(logic_cmds);
         if (data->exit == 1)
             break;
