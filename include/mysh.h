@@ -86,7 +86,7 @@ char **remove_redirection(char **args);
 int handle_input_redirection(char *filename);
 int handle_output_redirection(char *filename, int append);
 char *construct_path(char *command, char **env);
-void execute_logic_commands(data_t *data,
+int execute_logic_commands(data_t *data,
     logic_cmd_t *logic_cmds, int cmd_count);
 int handle_exclamation(char **line, data_t *data);
 void print_history(history_t *history);
