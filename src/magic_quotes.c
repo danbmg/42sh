@@ -46,6 +46,14 @@ char **apply_magic_quotes(char **args)
     return new_args;
 }
 
+static void update_quote_state(char c, char *open_quote)
+{
+    if (*open_quote == 0)
+        *open_quote = c;
+    else if (c == *open_quote)
+        *open_quote = 0;
+}
+
 static int check_unmatched_in_str(char *str)
 {
     int i = 0;
@@ -53,10 +61,7 @@ static int check_unmatched_in_str(char *str)
 
     while (str[i]) {
         if (is_quote(str[i])) {
-            if (open_quote == 0)
-                open_quote = str[i];
-            else if (str[i] == open_quote)
-                open_quote = 0;
+            update_quote_state(str[i], &open_quote);
         }
         i++;
     }
