@@ -115,6 +115,9 @@ static int process_line(data_t *data, char *line)
     data->line = my_strdup(line);
     for (int i = 0; commands[i] != NULL; i++) {
         logic_cmds = parse_logical_commands(commands[i], &cmd_count);
+        if (logic_cmds == NULL) {
+            return 1;
+        }
         execute_logic_commands(data, logic_cmds, cmd_count);
         free(logic_cmds);
         if (data->exit == 1)
@@ -127,13 +130,17 @@ int shell_loop(data_t *data)
 {
     char *line = NULL;
     int x = 0;
+    int res = 0;
 
     while (1) {
         line = read_and_prepare_line(data);
         if (line == NULL)
             break;
-        if (process_line(data, line) == 84)
+        res = process_line(data, line);
+        if (res == 84)
             return 84;
+        if (res == 1)
+            return 1;
         if (data->exit == 1)
             break;
         line = reset_line(&line);

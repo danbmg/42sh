@@ -67,7 +67,12 @@ static int check_invalid_logical_command(char *ptr,
     }
     if ((cmds[i].op == OP_AND || cmds[i].op == OP_OR)
         && !has_command_after_operator(ptr)) {
-            write(2, "Invalid null command.\n", 23);
+        write(2, "Invalid null command.\n", 23);
+        free_and_reset(cmds, cmd_count);
+        return 1;
+    }
+    if (is_logical_operator(ptr)) {
+        write(2, "Invalid null command.\n", 23);
         free_and_reset(cmds, cmd_count);
         return 1;
     }
@@ -90,12 +95,15 @@ static int initial_logical_check(char **ptr, logic_cmd_t *cmds, int *cmd_count)
 static int parse_one_logical_command(char **ptr,
     logic_cmd_t *cmds, int *i, int *cmd_count)
 {
+    int status = 0;
+
     skip_spaces(ptr);
     cmds[*i].command = extract_command(ptr);
     skip_spaces(&cmds[*i].command);
     cmds[*i].op = detect_operator(ptr);
     skip_spaces(ptr);
-    if (check_invalid_logical_command(*ptr, cmds, cmd_count, *i))
+    status = check_invalid_logical_command(*ptr, cmds, cmd_count, *i);
+    if (status)
         return 1;
     if (is_logical_operator(*ptr)) {
         write(2, "Invalid null command.\n", 23);
