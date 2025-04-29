@@ -21,15 +21,18 @@ SRC     =   src/main.c \
 			src/logic_commands.c	\
 			src/history.c	\
             src/redirection/redirection.c \
-            src/path_manager \
-			src/alias.c
+            src/path_manager.c \
+			src/alias.c \
+			src/list_to_tab.c \
+			src/add_alias.c \
+			src/free.c \
 
 SRC_TEST = tests/test.c
 
 all: libmy.a $(NAME)
 
 $(NAME):
-	@gcc -o $(NAME) $(SRC) -Iinclude $(LIB)
+	@gcc -o $(NAME) $(SRC) -Iinclude $(LIB) -g3
 
 libmy.a:
 	@make -C lib/my/

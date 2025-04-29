@@ -72,20 +72,21 @@ static char **split_semicolon(char *line, data_t *data)
 {
     int i = 0;
     char **commands;
+    char *line_copy = my_strdup(line);
     char *token;
 
+    if (!line_copy)
+        return NULL;
     data->nb_command = get_nb_semicolon(line) + 1;
     commands = malloc(sizeof(char *) * (data->nb_command + 1));
-    if (commands == NULL) {
-        perror("malloc in split_semicolon failed");
-        return (NULL);
-    }
-    token = strtok(line, ";\n");
+    token = strtok(line_copy, ";\n");
     while (token != NULL) {
         secure_spliting_semicolon(&token, commands, &i);
+        token = strtok(NULL, ";\n");
     }
     commands[i] = NULL;
     data->nb_command = i;
+    free(line_copy);
     return commands;
 }
 
@@ -124,12 +125,18 @@ static int process_line(data_t *data, char *line)
     int cmd_count = 0;
     logic_cmd_t *logic_cmds;
 
-    if (commands == NULL)
+    if (!commands)
         return 84;
+    reset_line(&data->line);
     data->line = my_strdup(line);
     logic_cmds = parse_logical_commands(line, &cmd_count);
+    if (!logic_cmds) {
+        free_array(commands);
+        return 84;
+    }
     execute_logic_commands(data, logic_cmds, cmd_count);
     free(logic_cmds);
+    free_array(commands);
     return 0;
 }
 

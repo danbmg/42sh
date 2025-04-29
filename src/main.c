@@ -20,6 +20,19 @@ void free_env(char **env)
     free(env);
 }
 
+static void free_alias_list(alias_t *alias_list)
+{
+    alias_t *tmp;
+
+    while (alias_list != NULL) {
+        tmp = alias_list;
+        alias_list = alias_list->next;
+        free(tmp->name);
+        free(tmp->command);
+        free(tmp);
+    }
+}
+
 void free_env_on_fail(char **new_env, int i)
 {
     while (i >= 0) {
@@ -86,6 +99,7 @@ static data_t *init_struct(char **env)
         free(new_data);
         return NULL;
     }
+    new_data->alias_list = NULL;
     new_data->nb_command = 0;
     new_data->exit = 0;
     new_data->line = NULL;
@@ -106,8 +120,11 @@ int main(int ac, char **av, char **env)
     free_env(data->my_env);
     if (return_val == 0)
         return (data->status / 256);
-    free(data);
     free_history(data->history);
+    free_alias_list(data->alias_list);
+    free_env(data->my_env);
+    free_struct(data);
+    free(data);
     if (return_val == 139)
         my_printf("Segmentation fault (core dumped)\n");
     return (return_val);

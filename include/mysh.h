@@ -60,6 +60,20 @@ typedef struct data_a {
     alias_t *alias_list;
 } data_t;
 
+typedef struct tokenizer_s {
+    int i;
+    int start;
+    int in_quote;
+    char quote_char;
+    const char *cmd_line;
+} tokenizer_t;
+
+typedef struct token_info_s {
+    char **tokens;
+    int *j;
+    const char *src;
+} token_info_t;
+
 int shell_loop(data_t *data);
 char **tokenize_str(char *cmd_line);
 int get_lenght_list(node_t *head);
@@ -90,5 +104,11 @@ void print_history(history_t *history);
 void add_to_history(history_t **history, char *line);
 logic_cmd_t *parse_logical_commands(char *line, int *cmd_count);
 char *reset_line(char **line);
-
+char **list_to_tab(node_t *head);
+int get_array_length(char **array);
+int handle_too_few_arguments(char **args, int i);
+void remove_alias(alias_t **alias_list, alias_t *curr, alias_t *prev);
+int add_alias(alias_t **alias_list, int i, char **args);
+void free_array(char **arr);
+void free_struct(data_t *data);
 #endif

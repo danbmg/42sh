@@ -27,6 +27,10 @@ static void kill_child(char *path)
 
 static int child(char *path, char **args, char ***env)
 {
+    if (path == NULL) {
+        my_printf("%s: Command not found.\n", args[0]);
+        exit(127);
+    }
     execve(path, args, *env);
     my_printf("%s: Command not found.\n", args[0]);
     kill_child(path);
@@ -74,7 +78,6 @@ int execute_command(char **args, char ***env, data_t *data)
 {
     pid_t id;
     int signal;
-    args = has_alias(args, data);
     int x = is_builtin(args, data);
 
     if (x == 1)
@@ -99,13 +102,15 @@ int execute_core(data_t *data, char **args)
 {
     int x = 0;
 
-
-    if (has_pipe(args) == 1) {
+    args = has_alias(args, data);
+    if (!args || !args[0])
+        return 0;
+    if (has_pipe(args)) {
         x = execute_with_pipe(args, &data->my_env, data);
         if (data->status_pipe1 == 256 || data->status_pipe2 == 256)
-            return (1);
-        return (x);
+            return 1;
+        return x;
     } else {
-        return (execute_command(args, &data->my_env, data));
+        return execute_command(args, &data->my_env, data);
     }
 }
