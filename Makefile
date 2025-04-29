@@ -48,7 +48,6 @@ fclean: clean
 	@rm -rf $(TESTNAME)
 	@rm -rf $(NAME)
 	@rm -rf a.out
-	@rm -rf coding-style-reports.log
 
 re: fclean all
 
