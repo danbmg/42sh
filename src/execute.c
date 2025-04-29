@@ -60,11 +60,13 @@ int execute_child_process(char **args, char ***env)
     int result;
     char **clean_args;
     char *path;
+    char **quoted_args;
 
     setup_redirections(args);
     clean_args = remove_redirection(args);
-    path = construct_path(clean_args[0], *env);
-    result = child(path, clean_args, env);
+    quoted_args = apply_magic_quotes(clean_args);
+    path = construct_path(quoted_args[0], *env);
+    result = child(path, quoted_args, env);
     free(clean_args);
     free(path);
     return (result);
@@ -78,7 +80,7 @@ int execute_command(char **args, char ***env, data_t *data)
 
     if (x == 1 || x == 42)
         return (0);
-    if (x == 84)
+    if (x == 84 || check_unmatched_quotes(args) == 84)
         return (1);
     id = fork();
     if (id == -1)
@@ -87,10 +89,10 @@ int execute_command(char **args, char ***env, data_t *data)
         execute_child_process(args, env);
     waitpid(id, &data->status, 0);
     if (WIFSIGNALED(data->status)) {
-            signal = WTERMSIG(data->status);
-            if (signal == SIGSEGV)
-                return (139);
-        }
+        signal = WTERMSIG(data->status);
+        if (signal == SIGSEGV)
+            return (139);
+    }
     return (0);
 }
 

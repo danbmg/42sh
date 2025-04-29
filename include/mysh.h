@@ -86,7 +86,7 @@ char **remove_redirection(char **args);
 int handle_input_redirection(char *filename);
 int handle_output_redirection(char *filename, int append);
 char *construct_path(char *command, char **env);
-void execute_logic_commands(data_t *data,
+int execute_logic_commands(data_t *data,
     logic_cmd_t *logic_cmds, int cmd_count);
 int handle_exclamation(char **line, data_t *data);
 void print_history(history_t *history);
@@ -94,7 +94,8 @@ void add_to_history(history_t **history, char *line);
 logic_cmd_t *parse_logical_commands(char *line, int *cmd_count);
 char *reset_line(char **line);
 int builtin_cd(char **args, char ***env);
-
+char **apply_magic_quotes(char **args);
+int check_unmatched_quotes(char **args);
 
 int is_local(char **args, data_t *data);
 void free_local(local_t **my_local);

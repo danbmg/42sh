@@ -55,7 +55,7 @@ static int check_status(int status)
     return status;
 }
 
-void execute_logic_commands_core(data_t *data,
+int execute_logic_commands_core(data_t *data,
     logic_cmd_t *logic_cmds, int cmd_count)
 {
     char **args;
@@ -64,10 +64,8 @@ void execute_logic_commands_core(data_t *data,
     for (int i = 0; i < cmd_count; i++) {
         logic_cmds[i].command = str_trim(logic_cmds[i].command);
         args = tokenize_str(logic_cmds[i].command, data);
-        if (!args || !args[0]) {
-            free(args);
+        if (!args || !args[0])
             continue;
-        }
         status = is_builtin(args, data);
         if (status != 42 && status != 84)
             status = execute_core(data, args);
@@ -78,13 +76,16 @@ void execute_logic_commands_core(data_t *data,
         if (logic_cmds[i].op == OP_OR && status == 0)
             break;
     }
+    return status;
 }
 
-void execute_logic_commands(data_t *data,
+int execute_logic_commands(data_t *data,
     logic_cmd_t *logic_cmds, int cmd_count)
 {
     char **commands = split_commands(data->line);
 
-    execute_logic_commands_core(data, logic_cmds, cmd_count);
+    if (execute_logic_commands_core(data, logic_cmds, cmd_count) == 1)
+        return 1;
     cleanup_commands(commands);
+    return 0;
 }
