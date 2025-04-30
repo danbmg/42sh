@@ -83,9 +83,10 @@ int execute_logic_commands(data_t *data,
     logic_cmd_t *logic_cmds, int cmd_count)
 {
     char **commands = split_commands(data->line);
+    int status = execute_logic_commands_core(data, logic_cmds, cmd_count);
 
-    if (execute_logic_commands_core(data, logic_cmds, cmd_count) == 1)
-        return 1;
+    if (status != 0)
+        return status;
     cleanup_commands(commands);
     return 0;
 }
