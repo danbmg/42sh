@@ -72,28 +72,40 @@ int execute_child_process(char **args, char ***env)
     return (result);
 }
 
-int execute_command(char **args, char ***env, data_t *data)
+static int launch_and_wait(char **args, char ***env, data_t *data, int x)
 {
     pid_t id;
-    int signal;
-    int x = is_builtin(args, data);
 
     if (x == 1 || x == 42)
-        return (0);
+        return 0;
     if (x == 84 || check_unmatched_quotes(args) == 84)
-        return (1);
+        return 1;
     id = fork();
     if (id == -1)
         return handle_fork_error();
     if (id == 0)
         execute_child_process(args, env);
     waitpid(id, &data->status, 0);
+    return -1;
+}
+
+int execute_command(char **args, char ***env, data_t *data)
+{
+    int x = is_builtin(args, data);
+    int res = launch_and_wait(args, env, data, x);
+    int signal;
+
+    if (res != -1)
+        return res;
     if (WIFSIGNALED(data->status)) {
         signal = WTERMSIG(data->status);
         if (signal == SIGSEGV)
-            return (139);
+            return 139;
+        return 128 + signal;
     }
-    return (0);
+    if (WIFEXITED(data->status))
+        return WEXITSTATUS(data->status);
+    return 1;
 }
 
 int execute_core(data_t *data, char **args)
