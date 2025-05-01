@@ -117,21 +117,19 @@ static int process_line(data_t *data, char *line)
         logic_cmds = parse_logical_commands(commands[i], &cmd_count);
         if (logic_cmds == NULL) {
             data->status = 1;
-            return 1;
+            continue;
         }
-        if (execute_logic_commands(data, logic_cmds, cmd_count) == 1)
-            return 1;
-        free(logic_cmds);
+        data->status = execute_logic_commands(data, logic_cmds, cmd_count);
         if (data->exit == 1)
             break;
     }
-    return 0;
+    return data->status;
 }
 
 int shell_loop(data_t *data)
 {
     char *line = NULL;
-    int res = 0;
+    int res;
 
     while (1) {
         line = read_and_prepare_line(data);
@@ -140,8 +138,6 @@ int shell_loop(data_t *data)
         res = process_line(data, line);
         if (res == 84)
             return 84;
-        if (res == 1)
-            continue;
         if (data->exit == 1)
             break;
         line = reset_line(&line);
